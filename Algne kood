@@ -304,40 +304,6 @@ def get_known_synergies(selected_items):
     return matches
 
 
-def calculate_advisor_score(candidate, selected_items):
-    """
-    Arvutab lihtsustatud sobivusskoori.
-
-    Skoor põhineb kandidaat-eseme märksõnadel ja build'is veel
-    puudu olevatel omadustel. See ei ennusta mängu tegelikku tulemust.
-    """
-    candidate_tags = set(ITEMS[candidate]["tags"])
-    current_tags = set()
-
-    for item in selected_items:
-        current_tags.update(ITEMS[item]["tags"])
-
-    # Uued omadused annavad punkte, korduvad omadused vähem.
-    new_tags = candidate_tags - current_tags
-    shared_tags = candidate_tags & current_tags
-
-    score = len(new_tags) * 2 + len(shared_tags)
-    score += ITEMS[candidate]["quality"]
-
-    # Väike boonus teadaoleva sünergia eest.
-    for synergy in KNOWN_SYNERGIES:
-        if candidate in synergy["items"]:
-            other_item = next(
-                (item for item in synergy["items"]
-                 if item != candidate and item in selected_items),
-                None
-            )
-            if other_item:
-                score += 4
-
-    return score
-
-
 def get_recommendations(selected_items, limit=8):
     """Koostab valitud build'i põhjal järjestatud esemesoovitused."""
     recommendations = []
@@ -358,7 +324,7 @@ class IsaacHelperApp:
 
     def __init__(self, root):
         self.root = root
-        self.root.title("Isaac Helper – Synergy Finder & Item Advisor")
+        self.root.title("Isaac Helper – Synergy Finder")
         self.root.geometry("1000x700")
         self.root.minsize(850, 600)
 
@@ -379,7 +345,7 @@ class IsaacHelperApp:
 
         subtitle = ttk.Label(
             self.root,
-            text="Rebirthi põhimängu esemete sünergiad ja soovitused"
+            text="Rebirthi põhimängu esemete sünergiate otsing"
         )
         subtitle.pack(pady=(0, 10))
 
@@ -388,17 +354,14 @@ class IsaacHelperApp:
 
         self.build_tab = ttk.Frame(self.notebook, padding=10)
         self.synergy_tab = ttk.Frame(self.notebook, padding=10)
-        self.advisor_tab = ttk.Frame(self.notebook, padding=10)
         self.saved_tab = ttk.Frame(self.notebook, padding=10)
 
         self.notebook.add(self.build_tab, text="Minu build")
         self.notebook.add(self.synergy_tab, text="Synergy Finder")
-        self.notebook.add(self.advisor_tab, text="Item Advisor")
         self.notebook.add(self.saved_tab, text="Salvestatud build'id")
 
         self.create_build_tab()
         self.create_synergy_tab()
-        self.create_advisor_tab()
         self.create_saved_tab()
 
     def create_build_tab(self):
@@ -464,29 +427,6 @@ class IsaacHelperApp:
         )
         self.synergy_output.pack(fill="both", expand=True, pady=8)
 
-    def create_advisor_tab(self):
-        """Loob Item Advisori soovituste vaate."""
-        ttk.Label(
-            self.advisor_tab,
-            text="Soovitused sinu praeguse build'i põhjal",
-            font=("Arial", 12, "bold")
-        ).pack(anchor="w", pady=(0, 8))
-
-        ttk.Label(
-            self.advisor_tab,
-            text="Soovitused kasutavad esemete märksõnu ja programmi enda skoori."
-        ).pack(anchor="w", pady=(0, 8))
-
-        ttk.Button(
-            self.advisor_tab,
-            text="Koosta soovitused",
-            command=self.show_recommendations
-        ).pack(anchor="w", pady=5)
-
-        self.advisor_output = tk.Text(
-            self.advisor_tab, wrap="word", height=22, state="disabled"
-        )
-        self.advisor_output.pack(fill="both", expand=True, pady=8)
 
     def create_saved_tab(self):
         """Loob build'ide salvestamise ja laadimise vaate."""
@@ -593,32 +533,6 @@ class IsaacHelperApp:
 
         self.update_text(self.synergy_output, result)
 
-    def show_recommendations(self):
-        """Kuvab praeguse build'i põhjal soovitatud esemed."""
-        recommendations = get_recommendations(self.selected_items)
-
-        if not recommendations:
-            result = "Soovituste koostamiseks pole piisavalt andmeid."
-        else:
-            lines = [
-                "Soovitused (suurem skoor tähendab paremat sobivust programmi reeglite järgi):",
-                ""
-            ]
-            for number, (item, score) in enumerate(recommendations, start=1):
-                data = ITEMS[item]
-                lines.append(f"{number}. {item}  – skoor: {score}")
-                lines.append(f"   Tüüp: {data['type']} | Kvaliteet: {data['quality']}/4")
-                lines.append(f"   {data['description']}")
-                lines.append("")
-
-            lines.append(
-                "NB! Skoor on lihtsustatud hinnang. See ei arvesta kõiki "
-                "mängumehaanikaid ega tähenda, et soovitatud ese oleks "
-                "alati parim valik."
-            )
-            result = "\n".join(lines)
-
-        self.update_text(self.advisor_output, result)
 
     def refresh_saved_list(self):
         """Uuendab salvestatud build'ide loendit."""
