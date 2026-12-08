@@ -1,0 +1,372 @@
+"""
+The Binding of Isaac: Rebirth – Synergy Finder & Item Advisor
+
+Kirjeldus:
+    Lihtne graafilise kasutajaliidesega abiprogramm The Binding of Isaac:
+    Rebirthi põhimängu esemete uurimiseks. Programm võimaldab otsida esemete
+    vahel teadaolevaid sünergiaid ning saada praeguse build'i põhjal
+    lihtsustatud soovitusi.
+
+Märkus andmete kohta:
+    Kaasas on väike käsitsi koostatud näidisandmestik Rebirthi põhimängu
+    esemetest (DLC-esemeid ei ole lisatud). Sünergiaandmed ei ole täielik
+    mängu simulatsioon ega ammendav nimekiri kõigist võimalikest
+    kombinatsioonidest. Soovituste skoor on programmi enda lihtsustatud
+    hinnang, mitte mängu tegeliku võiduvõimaluse ennustus.
+
+Allikad:
+    isaacguru.com
+"""
+
+import json
+import tkinter as tk
+from pathlib import Path
+from tkinter import messagebox, ttk
+
+
+DATA_FILE = Path(__file__).with_name("isaac_user_data.json")
+ITEMS_FILE = Path(__file__).with_name("items.json")
+SYNERGIES_FILE = Path(__file__).with_name("synergies.json")
+
+
+def load_json_file(file_path):
+    try:
+        with file_path.open("r", encoding="utf-8") as file:
+            return json.load(file)
+    except (OSError, json.JSONDecodeError) as error:
+        raise RuntimeError(
+            f"Andmefaili {file_path.name} laadimine ebaõnnestus: {error}"
+        ) from error
+
+
+ITEMS = load_json_file(ITEMS_FILE)
+KNOWN_SYNERGIES = load_json_file(SYNERGIES_FILE)
+
+
+def load_user_data():
+    """Laeb kasutaja salvestatud lemmikbuild'id failist."""
+    if not DATA_FILE.exists():
+        return []
+
+    try:
+        with DATA_FILE.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+        return data if isinstance(data, list) else []
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
+def save_user_data(builds):
+    """Salvestab build'id JSON-faili."""
+    with DATA_FILE.open("w", encoding="utf-8") as file:
+        json.dump(builds, file, ensure_ascii=False, indent=4)
+
+
+def get_known_synergies(selected_items):
+    """Tagastab teadaolevad sünergiad, mille mõlemad esemed on valitud."""
+    selected = set(selected_items)
+    matches = []
+
+    for synergy in KNOWN_SYNERGIES:
+        if set(synergy["items"]).issubset(selected):
+            matches.append(synergy)
+
+    return matches
+
+
+class IsaacHelperApp:
+    """The Binding of Isaaci esemete sünergia- ja soovitusprogramm."""
+
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Isaac Helper – Synergy Finder")
+        self.root.geometry("1000x700")
+        self.root.minsize(850, 600)
+
+        self.builds = load_user_data()
+        self.selected_items = set()
+
+        self.create_widgets()
+        self.refresh_build_list()
+
+    def create_widgets(self):
+        """Loob programmi vahelehed ja nende sisu."""
+        title = ttk.Label(
+            self.root,
+            text="THE BINDING OF ISAAC – ITEM HELPER",
+            font=("Arial", 17, "bold")
+        )
+        title.pack(pady=(12, 4))
+
+        subtitle = ttk.Label(
+            self.root,
+            text="Rebirthi põhimängu esemete sünergiate otsing"
+        )
+        subtitle.pack(pady=(0, 10))
+
+        self.notebook = ttk.Notebook(self.root)
+        self.notebook.pack(fill="both", expand=True, padx=12, pady=8)
+
+        self.build_tab = ttk.Frame(self.notebook, padding=10)
+        self.synergy_tab = ttk.Frame(self.notebook, padding=10)
+        self.saved_tab = ttk.Frame(self.notebook, padding=10)
+
+        self.notebook.add(self.build_tab, text="Minu build")
+        self.notebook.add(self.synergy_tab, text="Synergy Finder")
+        self.notebook.add(self.saved_tab, text="Salvestatud build'id")
+
+        self.create_build_tab()
+        self.create_synergy_tab()
+        self.create_saved_tab()
+
+    def create_build_tab(self):
+        """Loob esemete otsimise ja praeguse build'i vaate."""
+        left = ttk.Frame(self.build_tab)
+        left.pack(side="left", fill="both", expand=True, padx=(0, 10))
+
+        right = ttk.Frame(self.build_tab)
+        right.pack(side="right", fill="both", expand=True)
+
+        ttk.Label(left, text="Otsi eset:").pack(anchor="w")
+        self.search_var = tk.StringVar()
+        self.search_var.trace_add("write", lambda *_: self.refresh_item_list())
+        ttk.Entry(left, textvariable=self.search_var).pack(fill="x", pady=5)
+
+        self.item_list = tk.Listbox(left, selectmode=tk.SINGLE, height=20)
+        self.item_list.pack(fill="both", expand=True)
+        self.item_list.bind("<Double-Button-1>", self.add_selected_item)
+
+        ttk.Button(
+            left, text="Lisa valitud ese build'i",
+            command=self.add_selected_item
+        ).pack(fill="x", pady=6)
+
+        ttk.Label(right, text="Sinu praegune build:", font=("Arial", 11, "bold")).pack(anchor="w")
+        self.build_list = tk.Listbox(right, height=17)
+        self.build_list.pack(fill="both", expand=True, pady=5)
+
+        ttk.Button(
+            right, text="Eemalda valitud ese",
+            command=self.remove_selected_item
+        ).pack(fill="x", pady=3)
+
+        ttk.Button(
+            right, text="Tühjenda build",
+            command=self.clear_build
+        ).pack(fill="x", pady=3)
+
+        self.refresh_item_list()
+        self.refresh_build_list()
+
+    def create_synergy_tab(self):
+        """Loob teadaolevate sünergiate otsinguvaate."""
+        ttk.Label(
+            self.synergy_tab,
+            text="Sinu build'is leitud teadaolevad sünergiad",
+            font=("Arial", 12, "bold")
+        ).pack(anchor="w", pady=(0, 8))
+
+        ttk.Label(
+            self.synergy_tab,
+            text="Sünergiaid otsitakse vahelehel „Minu build” valitud esemete põhjal."
+        ).pack(anchor="w", pady=(0, 8))
+
+        ttk.Button(
+            self.synergy_tab,
+            text="Otsi sünergiaid",
+            command=self.show_synergies
+        ).pack(anchor="w", pady=5)
+
+        self.synergy_output = tk.Text(
+            self.synergy_tab, wrap="word", height=22, state="disabled"
+        )
+        self.synergy_output.pack(fill="both", expand=True, pady=8)
+
+
+    def create_saved_tab(self):
+        """Loob build'ide salvestamise ja laadimise vaate."""
+        ttk.Label(
+            self.saved_tab,
+            text="Salvestatud build'id",
+            font=("Arial", 12, "bold")
+        ).pack(anchor="w", pady=(0, 8))
+
+        self.saved_list = tk.Listbox(self.saved_tab, height=15)
+        self.saved_list.pack(fill="both", expand=True, pady=5)
+
+        buttons = ttk.Frame(self.saved_tab)
+        buttons.pack(fill="x", pady=5)
+
+        ttk.Button(
+            buttons, text="Salvesta praegune build",
+            command=self.save_current_build
+        ).pack(side="left", padx=(0, 5))
+
+        ttk.Button(
+            buttons, text="Laadi valitud build",
+            command=self.load_selected_build
+        ).pack(side="left", padx=5)
+
+        ttk.Button(
+            buttons, text="Kustuta salvestus",
+            command=self.delete_saved_build
+        ).pack(side="left", padx=5)
+
+    def refresh_item_list(self):
+        """Uuendab esemete loendit otsingusõna põhjal."""
+        if not hasattr(self, "item_list"):
+            return
+
+        search = self.search_var.get().lower()
+        self.item_list.delete(0, tk.END)
+
+        for item in sorted(ITEMS):
+            if search in item.lower():
+                self.item_list.insert(tk.END, item)
+
+    def refresh_build_list(self):
+        """Uuendab praeguse build'i esemete loendit."""
+        if not hasattr(self, "build_list"):
+            return
+
+        self.build_list.delete(0, tk.END)
+        for item in sorted(self.selected_items):
+            self.build_list.insert(tk.END, item)
+
+    def add_selected_item(self, _event: tk.Event | None = None) -> None:
+        """Lisab esemete loendist valitud eseme build'i."""
+        selection = self.item_list.curselection()
+        if not selection:
+            return
+
+        item = self.item_list.get(selection[0])
+        self.selected_items.add(item)
+        self.refresh_build_list()
+
+    def remove_selected_item(self):
+        """Eemaldab build'ist valitud eseme."""
+        selection = self.build_list.curselection()
+        if not selection:
+            return
+
+        item = self.build_list.get(selection[0])
+        self.selected_items.discard(item)
+        self.refresh_build_list()
+
+    def clear_build(self):
+        """Tühjendab praeguse build'i."""
+        self.selected_items.clear()
+        self.refresh_build_list()
+
+    @staticmethod
+    def update_text(widget, content):
+        """Asendab tekstivälja sisu uue tekstiga."""
+        widget.config(state="normal")
+        widget.delete("1.0", tk.END)
+        widget.insert(tk.END, content)
+        widget.config(state="disabled")
+
+    def show_synergies(self):
+        """Kuvab praeguse build'i teadaolevad sünergiad."""
+        if len(self.selected_items) < 2:
+            result = "Vali kõigepealt vähemalt kaks eset vahelehel „Minu build”."
+        else:
+            matches = get_known_synergies(self.selected_items)
+            if not matches:
+                result = (
+                    "Andmebaasis ei leitud nende esemete vahel teadaolevat "
+                    "sünergiat.\nSee ei tähenda, et mängus sünergia puudub – "
+                    "programmi sünergiaandmestik on praegu piiratud."
+                )
+            else:
+                lines = []
+                for synergy in matches:
+                    lines.append("• " + synergy["name"])
+                    lines.append("  " + synergy["details"])
+                    lines.append("")
+                result = "\n".join(lines)
+
+        self.update_text(self.synergy_output, result)
+
+
+    def refresh_saved_list(self):
+        """Uuendab salvestatud build'ide loendit."""
+        self.saved_list.delete(0, tk.END)
+        for build in self.builds:
+            self.saved_list.insert(tk.END, build["name"])
+
+    def save_current_build(self):
+        """Küsib build'ile nime ja salvestab selle."""
+        if not self.selected_items:
+            messagebox.showinfo("Salvestamine", "Sinu build on tühi.")
+            return
+
+        name_window = tk.Toplevel(self.root)
+        name_window.title("Salvesta build")
+        name_window.geometry("300x120")
+        name_window.transient(self.root)
+        name_window.grab_set()
+
+        ttk.Label(name_window, text="Sisesta build'i nimi:").pack(pady=(12, 4))
+        name_var = tk.StringVar()
+        entry = ttk.Entry(name_window, textvariable=name_var)
+        entry.pack(fill="x", padx=12)
+        entry.focus_set()
+
+        def save():
+            """Salvestab sisestatud nimega build'i."""
+            name = name_var.get().strip()
+            if not name:
+                messagebox.showwarning("Puuduv nimi", "Sisesta build'ile nimi.")
+                return
+
+            self.builds.append({
+                "name": name,
+                "items": sorted(self.selected_items)
+            })
+            save_user_data(self.builds)
+            self.refresh_saved_list()
+            name_window.destroy()
+
+        ttk.Button(name_window, text="Salvesta", command=save).pack(pady=10)
+
+    def load_selected_build(self):
+        """Laeb loendist valitud build'i."""
+        selection = self.saved_list.curselection()
+        if not selection:
+            messagebox.showinfo("Laadimine", "Vali kõigepealt build.")
+            return
+
+        build = self.builds[selection[0]]
+        self.selected_items = {
+            item for item in build["items"] if item in ITEMS
+        }
+        self.refresh_build_list()
+        self.notebook.select(self.build_tab)
+
+    def delete_saved_build(self):
+        """Kustutab valitud salvestatud build'i."""
+        selection = self.saved_list.curselection()
+        if not selection:
+            messagebox.showinfo("Kustutamine", "Vali kõigepealt build.")
+            return
+
+        index = selection[0]
+        name = self.builds[index]["name"]
+
+        if messagebox.askyesno("Kustuta build", f"Kas kustutada „{name}”?"):
+            del self.builds[index]
+            save_user_data(self.builds)
+            self.refresh_saved_list()
+
+
+def main():
+    """Käivitab programmi."""
+    root = tk.Tk()
+    app = IsaacHelperApp(root)
+    app.refresh_saved_list()
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
