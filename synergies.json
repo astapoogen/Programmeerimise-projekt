@@ -34,4 +34,69 @@
         "name": "Cricket's Body + Rubber Cement",
         "details": "Põrkuvad pisarad ja jagunemine võivad koos tekitada rohkem tabamusi."
     }
+    {
+        "items": ["Pyromaniac", "Kamikaze"],
+        "name": "Pyromaniac + Kamikaze",
+        "details": "Kamikaze kasutamine tekitab tasuta plahvatusi, mis tänu Pyromaniacile hoopis tervendavad red hearte kahju tegemise asemel."
+    },
+    {
+        "items": ["Pyromaniac", "Ipecac"],
+        "name": "Pyromaniac + Ipecac",
+        "details": "Ipecaci plahvatused teevad Isaacile kahju asemel otsest ravi, muutes lähivõitluse täiesti ohutuks."
+    },
+    {
+        "items": ["Gnawed Leaf", "Sacrificial Dagger"],
+        "name": "Gnawed Leaf + Sacrificial Dagger",
+        "details": "Paigal seistes muutub Isaac haavamatuks kujuks, samal ajal kui ümber tiirlev pussnuga hävitab kõik lähedale tulevad vaenlased."
+    },
+    {
+        "items": ["Gnawed Leaf", "Daddy Longlegs"],
+        "name": "Gnawed Leaf + Daddy Longlegs",
+        "details": "Haavamatuna paigal seistes ründab taevast laskuv ämblikujalg automaatselt kõiki ruumis viibivaid vaenlasi."
+    },
+    {
+        "items": ["Blank Card", "The Sun"],
+        "name": "Blank Card + The Sun kaart",
+        "details": "Võimaldab lõpmatult kopeerida The Sun kaardi mõju, mis ravib täielikult elud, teeb ruumile täiskahju ja paljastab kaardi."
+    },
+    {
+        "items": ["Blood of the Martyr", "Book of Belial"],
+        "name": "Blood of the Martyr + Book of Belial",
+        "details": "Book of Beliali aktiveerimine annab unikaalse ja suurema kahjustuse (Damage) kordistaja, kui Isaacil on olemas Blood of the Martyr."
+    },
+    {
+        "items": ["Soy Milk", "Ipecac"],
+        "name": "Soy Milk + Ipecac",
+        "details": "Loob ülikiire plahvatusohtlike pisarate laviini, kuigi ühe pisara kahju väheneb oluliselt."
+    },
+    {
+        "items": ["Guppy's Head", "Hive Mind"],
+        "name": "Guppy's Head + Hive Mind",
+        "details": "Hive Mind duubeldab kõikide Guppy's Headist tekkivate siniste kärbeste suurust ja tekitatavat kahju."
+    },
+    {
+        "items": ["Monstro's Lung", "Ipecac"],
+        "name": "Monstro's Lung + Ipecac",
+        "details": "Tulistab korraga suure ja laialivalvuva klastri mürgiseid ja plahvatavaid mürske, mis katavad peaaegu terve ruumi."
+    },
+    {
+        "items": ["Dr Fetus", "Sad Bombs"],
+        "name": "Dr Fetus + Sad Bombs",
+        "details": "Isaaci tulistatavad pommid plahvatavad ja lennutavad omakorda igas suunas laiali Isaaci põhirünnaku pisaraid."
+    },
+    {
+        "items": ["Tiny Planet", "Brimstone"],
+        "name": "Tiny Planet + Brimstone",
+        "details": "Brimstone laserkiir ei lenda otse, vaid moodustab Isaaci ümber tohutu kaitsva ja kahju tegeva ringikujulise orbiidi."
+    },
+    {
+        "items": ["Ludovico Technique", "Brimstone"],
+        "name": "Ludovico Technique + Brimstone",
+        "details": "Muudab tavalise Brimstone kiire juhitavaks plasmarõngaks, mida saab ruumis vabalt ringi liigutada ja vaenlaste peal hoida."
+    },
+    {
+        "items": ["Mutant Spider", "20/20"],
+        "name": "Mutant Spider + 20/20",
+        "details": "Sünergia lisab rünnakule lisapisaraid ilma tulistamiskiirust (Tears) täiendavalt aeglustamata."
+    }
 ]
