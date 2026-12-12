@@ -1,18 +1,5 @@
 """
-The Binding of Isaac: Rebirth – Synergy Finder & Item Advisor
-
-Kirjeldus:
-    Lihtne graafilise kasutajaliidesega abiprogramm The Binding of Isaac:
-    Rebirthi põhimängu esemete uurimiseks. Programm võimaldab otsida esemete
-    vahel teadaolevaid sünergiaid ning saada praeguse build'i põhjal
-    lihtsustatud soovitusi.
-
-Märkus andmete kohta:
-    Kaasas on väike käsitsi koostatud näidisandmestik Rebirthi põhimängu
-    esemetest (DLC-esemeid ei ole lisatud). Sünergiaandmed ei ole täielik
-    mängu simulatsioon ega ammendav nimekiri kõigist võimalikest
-    kombinatsioonidest. Soovituste skoor on programmi enda lihtsustatud
-    hinnang, mitte mängu tegeliku võiduvõimaluse ennustus.
+The Binding of Isaac: Rebirth – Synergy Finder
 
 Allikad:
     isaacguru.com
@@ -366,7 +353,6 @@ def main():
     app = IsaacHelperApp(root)
     app.refresh_saved_list()
     root.mainloop()
-
 
 if __name__ == "__main__":
     main()
