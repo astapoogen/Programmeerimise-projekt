@@ -29,6 +29,19 @@ def load_json_file(file_path):
 ITEMS = load_json_file(ITEMS_FILE)
 KNOWN_SYNERGIES = load_json_file(SYNERGIES_FILE)
 
+COLORS = {
+    "background": "#211610",
+    "panel": "#493020",
+    "panel_light": "#68452E",
+    "accent": "#D6A34A",
+    "accent_hover": "#F0C46B",
+    "text": "#C99B6B",
+    "text_muted": "#B99A76",
+    "red": "#8E2924",
+    "input": "#302016",
+    "selection": "#80512F",
+    "border": "#79543A"
+}
 
 def load_user_data():
     """Laeb kasutaja salvestatud lemmikbuild'id failist."""
@@ -63,6 +76,78 @@ def get_known_synergies(selected_items):
 
 class IsaacHelperApp:
     """The Binding of Isaaci esemete sünergia- ja soovitusprogramm."""
+    def configure_styles(self):
+        style = ttk.Style(self.root)
+        style.theme_use("clam")
+
+        self.root.configure(bg=COLORS["background"])
+
+        style.configure(
+            ".",
+            font=("Georgia", 11)
+        )
+
+        style.configure(
+            "TFrame",
+            background=COLORS["background"]
+        )
+
+        style.configure(
+            "TLabel",
+            background=COLORS["background"],
+            foreground=COLORS["text"],
+            font=("Georgia", 11)
+        )
+
+        style.configure(
+            "TNotebook",
+            background=COLORS["background"],
+            borderwidth=0
+        )
+
+        style.configure(
+            "TNotebook.Tab",
+            font=("Georgia", 11, "bold"),
+            padding=(22, 14),
+            background=COLORS["panel"],
+            foreground=COLORS["text"]
+        )
+
+        style.map(
+            "TNotebook.Tab",
+            background=[
+                ("selected", COLORS["panel_light"]),
+                ("active", COLORS["accent"])
+            ],
+            foreground=[
+                ("selected", COLORS["text"]),
+                ("active", COLORS["background"])
+            ]
+        )
+
+        style.configure(
+            "TButton",
+            font=("Georgia", 10, "bold"),
+            padding=(12, 10),
+            background=COLORS["panel"],
+            foreground=COLORS["text"]
+        )
+
+        style.map(
+            "TButton",
+            background=[
+                ("active", COLORS["panel_light"]),
+                ("pressed", COLORS["selection"])
+            ]
+        )
+
+        style.configure(
+            "TEntry",
+            font=("Georgia", 11),
+            padding=8,
+            fieldbackground=COLORS["input"],
+            foreground=COLORS["text"]
+        )
 
     def __init__(self, root):
         self.root = root
@@ -72,7 +157,8 @@ class IsaacHelperApp:
 
         self.builds = load_user_data()
         self.selected_items = set()
-
+        
+        self.configure_styles()
         self.create_widgets()
         self.refresh_build_list()
 
@@ -119,7 +205,20 @@ class IsaacHelperApp:
         self.search_var.trace_add("write", lambda *_: self.refresh_item_list())
         ttk.Entry(left, textvariable=self.search_var).pack(fill="x", pady=5)
 
-        self.item_list = tk.Listbox(left, selectmode=tk.SINGLE, height=20)
+        self.item_list = tk.Listbox(
+            left,
+            selectmode=tk.SINGLE,
+            height=20,
+            font=("Georgia", 11),
+            bg=COLORS["input"],
+            fg=COLORS["text"],
+            selectbackground=COLORS["selection"],
+            selectforeground=COLORS["accent"],
+            activestyle="none",
+            borderwidth=1,
+            highlightthickness=1,
+            highlightbackground=COLORS["border"]
+        )
         self.item_list.pack(fill="both", expand=True)
         self.item_list.bind("<Double-Button-1>", self.add_selected_item)
 
@@ -129,7 +228,19 @@ class IsaacHelperApp:
         ).pack(fill="x", pady=6)
 
         ttk.Label(right, text="Sinu praegune build:", font=("Arial", 11, "bold")).pack(anchor="w")
-        self.build_list = tk.Listbox(right, height=17)
+        self.build_list = tk.Listbox(
+            right,
+            height=17,
+            font=("Georgia", 11),
+            bg=COLORS["input"],
+            fg=COLORS["text"],
+            selectbackground=COLORS["selection"],
+            selectforeground=COLORS["accent"],
+            activestyle="none",
+            borderwidth=1,
+            highlightthickness=1,
+            highlightbackground=COLORS["border"]
+)
         self.build_list.pack(fill="both", expand=True, pady=5)
 
         ttk.Button(
@@ -165,7 +276,20 @@ class IsaacHelperApp:
         ).pack(anchor="w", pady=5)
 
         self.synergy_output = tk.Text(
-            self.synergy_tab, wrap="word", height=22, state="disabled"
+            self.synergy_tab,
+            wrap="word",
+            height=22,
+            state="disabled",
+            font=("Georgia", 11),
+            bg=COLORS["input"],
+            fg=COLORS["text"],
+            insertbackground=COLORS["accent"],
+            selectbackground=COLORS["selection"],
+            borderwidth=1,
+            highlightthickness=1,
+            highlightbackground=COLORS["border"],
+            padx=10,
+            pady=10
         )
         self.synergy_output.pack(fill="both", expand=True, pady=8)
 
