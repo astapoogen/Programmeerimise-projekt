@@ -80,10 +80,24 @@ class IsaacHelperApp:
         style = ttk.Style(self.root)
         style.theme_use("clam")
 
-        self.root.configure(bg=COLORS["background"])
+        self.root.configure(bg=COLORS["panel"])
 
         style.configure(
             ".",
+            font=("Georgia", 11)
+        )
+        
+        style.configure(
+            "Title.TLabel",
+            background=COLORS["panel"],
+            foreground=COLORS["text"],
+            font=("Georgia", 21, "bold")
+        )
+
+        style.configure(
+            "Subtitle.TLabel",
+            background=COLORS["panel"],
+            foreground=COLORS["text"],
             font=("Georgia", 11)
         )
 
@@ -101,8 +115,10 @@ class IsaacHelperApp:
 
         style.configure(
             "TNotebook",
-            background=COLORS["background"],
-            borderwidth=0
+             font=("Georgia", 11, "bold"),
+            padding=(22, 14),
+            background=COLORS["panel"],
+            foreground=COLORS["text"]
         )
 
         style.configure(
@@ -110,18 +126,20 @@ class IsaacHelperApp:
             font=("Georgia", 11, "bold"),
             padding=(22, 14),
             background=COLORS["panel"],
-            foreground=COLORS["text"]
+            foreground=COLORS["text"],
+            borderwidth=0
         )
 
         style.map(
             "TNotebook.Tab",
+            padding=[("selected", (22, 14)), ("!selected", (22, 14))],
             background=[
                 ("selected", COLORS["panel_light"]),
-                ("active", COLORS["accent"])
+                ("active", "#79563D")
             ],
             foreground=[
                 ("selected", COLORS["text"]),
-                ("active", COLORS["background"])
+                ("active", COLORS["text"])
             ]
         )
 
@@ -167,13 +185,16 @@ class IsaacHelperApp:
         title = ttk.Label(
             self.root,
             text="THE BINDING OF ISAAC – ITEM HELPER",
-            font=("Arial", 17, "bold")
+            font=("Georgia", 21, "bold"),
+            style="Title.TLabel"
         )
         title.pack(pady=(12, 4))
 
         subtitle = ttk.Label(
             self.root,
-            text="Rebirthi põhimängu esemete sünergiate otsing"
+            text="Rebirthi põhimängu esemete sünergiate otsing",
+            style="Subtitle.TLabel",
+            font=("Georgia", 13)
         )
         subtitle.pack(pady=(0, 10))
 
@@ -200,16 +221,27 @@ class IsaacHelperApp:
         right = ttk.Frame(self.build_tab)
         right.pack(side="right", fill="both", expand=True)
 
-        ttk.Label(left, text="Otsi eset:").pack(anchor="w")
+        ttk.Label(
+            left,
+            text="Otsi eset:",
+            font=("Georgia", 12, "bold")
+        ).pack(anchor="w")
+        
         self.search_var = tk.StringVar()
+        
         self.search_var.trace_add("write", lambda *_: self.refresh_item_list())
-        ttk.Entry(left, textvariable=self.search_var).pack(fill="x", pady=5)
+        
+        ttk.Entry(
+            left,
+            textvariable=self.search_var,
+            font=("Georgia", 14)
+        ).pack(fill="x", pady=5)
 
         self.item_list = tk.Listbox(
             left,
             selectmode=tk.SINGLE,
             height=20,
-            font=("Georgia", 11),
+            font=("Georgia", 17),
             bg=COLORS["input"],
             fg=COLORS["text"],
             selectbackground=COLORS["selection"],
@@ -219,7 +251,9 @@ class IsaacHelperApp:
             highlightthickness=1,
             highlightbackground=COLORS["border"]
         )
+        
         self.item_list.pack(fill="both", expand=True)
+        
         self.item_list.bind("<Double-Button-1>", self.add_selected_item)
 
         ttk.Button(
@@ -227,11 +261,16 @@ class IsaacHelperApp:
             command=self.add_selected_item
         ).pack(fill="x", pady=6)
 
-        ttk.Label(right, text="Sinu praegune build:", font=("Arial", 11, "bold")).pack(anchor="w")
+        ttk.Label(
+            right,
+            text="Sinu praegune build:",
+            font=("Georgia", 12, "bold")
+        ).pack(anchor="w")
+        
         self.build_list = tk.Listbox(
             right,
-            height=17,
-            font=("Georgia", 11),
+            height=12,
+            font=("Georgia", 14),
             bg=COLORS["input"],
             fg=COLORS["text"],
             selectbackground=COLORS["selection"],
@@ -240,13 +279,16 @@ class IsaacHelperApp:
             borderwidth=1,
             highlightthickness=1,
             highlightbackground=COLORS["border"]
-)
-        self.build_list.pack(fill="both", expand=True, pady=5)
+        )
+        
+        self.build_list.pack(
+            fill="both",
+            expand=True,
+            pady=5
+        )
 
-        ttk.Button(
-            right, text="Eemalda valitud ese",
-            command=self.remove_selected_item
-        ).pack(fill="x", pady=3)
+        self.build_list.bind("<Double-Button-1>",self.remove_selected_item)
+    
 
         ttk.Button(
             right, text="Tühjenda build",
@@ -261,7 +303,7 @@ class IsaacHelperApp:
         ttk.Label(
             self.synergy_tab,
             text="Sinu build'is leitud teadaolevad sünergiad",
-            font=("Arial", 12, "bold")
+            font=("Georgia", 14, "bold")
         ).pack(anchor="w", pady=(0, 8))
 
         ttk.Label(
@@ -299,10 +341,23 @@ class IsaacHelperApp:
         ttk.Label(
             self.saved_tab,
             text="Salvestatud build'id",
-            font=("Arial", 12, "bold")
+            font=("Georgia", 14, "bold")
         ).pack(anchor="w", pady=(0, 8))
 
-        self.saved_list = tk.Listbox(self.saved_tab, height=15)
+        self.saved_list = tk.Listbox(
+            self.saved_tab,
+            height=15,
+            font=("Georgia", 14),
+            bg=COLORS["panel"],
+            fg=COLORS["text"],
+            selectbackground=COLORS["selection"],
+            selectforeground=COLORS["accent"],
+            activestyle="none",
+            borderwidth=1,
+            highlightthickness=1,
+            highlightbackground=COLORS["border"]
+        )
+        
         self.saved_list.pack(fill="both", expand=True, pady=5)
 
         buttons = ttk.Frame(self.saved_tab)
@@ -354,7 +409,7 @@ class IsaacHelperApp:
         self.selected_items.add(item)
         self.refresh_build_list()
 
-    def remove_selected_item(self):
+    def remove_selected_item(self, _event=None):
         """Eemaldab build'ist valitud eseme."""
         selection = self.build_list.curselection()
         if not selection:
