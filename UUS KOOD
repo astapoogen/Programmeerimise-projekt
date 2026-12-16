@@ -14,6 +14,7 @@ from tkinter import messagebox, ttk
 DATA_FILE = Path(__file__).with_name("isaac_user_data.json")
 ITEMS_FILE = Path(__file__).with_name("items.json")
 SYNERGIES_FILE = Path(__file__).with_name("synergies.json")
+ICONS_DIR = Path(__file__).with_name("icons")
 
 
 def load_json_file(file_path):
@@ -76,13 +77,14 @@ def get_known_synergies(selected_items):
 
 class IsaacHelperApp:
     """The Binding of Isaaci esemete sünergia- ja soovitusprogramm."""
+    
     def configure_styles(self):
         style = ttk.Style(self.root)
         style.theme_use("clam")
 
         self.root.configure(bg=COLORS["panel"])
 
-        # Eemaldab globaalselt heledad 3D-servad ja fookusraamid kõigilt ttk elementidelt
+
         style.configure(
             ".",
             font=("Georgia", 11),
@@ -191,7 +193,6 @@ class IsaacHelperApp:
             ]
         )
 
-        # Otsingukast (TEntry)
         style.configure(
             "TEntry",
             font=("Georgia", 11),
@@ -201,13 +202,29 @@ class IsaacHelperApp:
             bordercolor=COLORS["border"],
             lightcolor=COLORS["border"],
             darkcolor=COLORS["border"],
-            insertcolor=COLORS["accent"] # Kursor otsingukastis kuldseks
+            insertcolor=COLORS["accent"]
         )
 
         style.map(
             "TEntry",
             bordercolor=[("focus", COLORS["accent"])],
             lightcolor=[("focus", COLORS["accent"])]
+        )
+        
+        style.configure(
+            "Treeview",
+            background=COLORS["input"],
+            fieldbackground=COLORS["input"],
+            foreground=COLORS["text"],
+            font=("Georgia", 14),
+            rowheight=36,
+            borderwidth=0
+        )
+
+        style.map(
+            "Treeview",
+            background=[("selected", COLORS["selection"])],
+            foreground=[("selected", COLORS["accent"])]
         )
 
 
@@ -219,10 +236,29 @@ class IsaacHelperApp:
 
         self.builds = load_user_data()
         self.selected_items = set()
+        self.item_icons = {}
         
         self.configure_styles()
+        self.load_icons()
         self.create_widgets()
         self.refresh_build_list()
+        
+    def load_icons(self):
+        """Laeb items.json failis määratud PNG-ikoonid ja teeb need väiksemaks."""
+        for item_name, data in ITEMS.items():
+            icon_file = data.get("icon") if isinstance(data, dict) else None
+            if icon_file:
+                icon_path = ICONS_DIR / icon_file
+                if icon_path.exists():
+                    img = tk.PhotoImage(file=str(icon_path))
+                    
+                    # Arvutab, mitu korda peab pilti vähendama, et see oleks ~32px kõrge
+                    factor = max(1, img.height() // 32)
+                    if factor > 1:
+                        img = img.subsample(factor, factor)
+                        
+                    self.item_icons[item_name] = img
+
 
     def create_widgets(self):
         """Loob programmi vahelehed ja nende sisu."""
@@ -272,7 +308,6 @@ class IsaacHelperApp:
         ).pack(anchor="w")
         
         self.search_var = tk.StringVar()
-        
         self.search_var.trace_add("write", lambda *_: self.refresh_item_list())
         
         ttk.Entry(
@@ -281,24 +316,9 @@ class IsaacHelperApp:
             font=("Georgia", 14)
         ).pack(fill="x", pady=5)
 
-        self.item_list = tk.Listbox(
-            left,
-            selectmode=tk.SINGLE,
-            height=20,
-            font=("Georgia", 17),
-            bg=COLORS["input"],
-            fg=COLORS["text"],
-            selectbackground=COLORS["selection"],
-            selectforeground=COLORS["accent"],
-            activestyle="none",
-            borderwidth=0,
-            highlightthickness=0,
-            highlightbackground=COLORS["background"],
-            highlightcolor=COLORS["background"],
-        )
+        self.item_list = ttk.Treeview(left, show="tree", selectmode="browse")
         
         self.item_list.pack(fill="both", expand=True)
-        
         self.item_list.bind("<Double-Button-1>", self.add_selected_item)
 
         ttk.Button(
@@ -312,21 +332,7 @@ class IsaacHelperApp:
             font=("Georgia", 12, "bold")
         ).pack(anchor="w")
         
-        self.build_list = tk.Listbox(
-            right,
-            height=12,
-            font=("Georgia", 14),
-            bg=COLORS["input"],
-            fg=COLORS["text"],
-            selectbackground=COLORS["selection"],
-            selectforeground=COLORS["accent"],
-            activestyle="none",
-            borderwidth=0,
-            relief="flat",
-            highlightthickness=0,
-            highlightbackground=COLORS["background"],
-            highlightcolor=COLORS["background"],
-        )
+        self.build_list = ttk.Treeview(right, show="tree", selectmode="browse")
         
         self.build_list.pack(
             fill="both",
@@ -364,11 +370,9 @@ class IsaacHelperApp:
             font=("Georgia", 13)
         ).pack(anchor="w", pady=(0, 8))
 
-        ttk.Button(
-            self.synergy_tab,
-            text="Otsi sünergiaid",
-            command=self.show_synergies
-        ).pack(anchor="w", pady=5)
+        '''
+        ttk.Button(self.synergy_tab, text="Otsi sünergiaid", command=self.show_synergies).pack(anchor="w", pady=5)
+        '''
 
         self.synergy_output = tk.Text(
             self.synergy_tab,
@@ -436,45 +440,49 @@ class IsaacHelperApp:
         ).pack(side="left", padx=5)
 
     def refresh_item_list(self):
-        """Uuendab esemete loendit otsingusõna põhjal."""
+        """Uuendab esemete loendit otsingusõna ja ikoonide põhjal."""
         if not hasattr(self, "item_list"):
             return
 
         search = self.search_var.get().lower()
-        self.item_list.delete(0, tk.END)
+        self.item_list.delete(*self.item_list.get_children())
 
         for item in sorted(ITEMS):
             if search in item.lower():
-                self.item_list.insert(tk.END, item)
+                icon = self.item_icons.get(item, "")
+                self.item_list.insert("", tk.END, iid=item, text=f"  {item}", image=icon)
 
     def refresh_build_list(self):
-        """Uuendab praeguse build'i esemete loendit."""
+        """Uuendab praeguse build'i esemete loendit koos ikoonidega."""
         if not hasattr(self, "build_list"):
             return
 
-        self.build_list.delete(0, tk.END)
+        self.build_list.delete(*self.build_list.get_children())
         for item in sorted(self.selected_items):
-            self.build_list.insert(tk.END, item)
+            icon = self.item_icons.get(item, "")
+            self.build_list.insert("", tk.END, iid=item, text=f"  {item}", image=icon)
 
-    def add_selected_item(self, _event: tk.Event | None = None) -> None:
+
+    def add_selected_item(self, _event=None):
         """Lisab esemete loendist valitud eseme build'i."""
-        selection = self.item_list.curselection()
+        selection = self.item_list.selection()
         if not selection:
             return
 
-        item = self.item_list.get(selection[0])
+        item = selection[0]
         self.selected_items.add(item)
         self.refresh_build_list()
 
     def remove_selected_item(self, _event=None):
         """Eemaldab build'ist valitud eseme."""
-        selection = self.build_list.curselection()
+        selection = self.build_list.selection()
         if not selection:
             return
 
-        item = self.build_list.get(selection[0])
+        item = selection[0]
         self.selected_items.discard(item)
         self.refresh_build_list()
+
 
     def clear_build(self):
         """Tühjendab praeguse build'i."""
