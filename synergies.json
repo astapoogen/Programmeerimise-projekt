@@ -757,7 +757,7 @@
     {
         "items": ["BFFS!", "???'s Only Friend"],
         "name": "BFFS! + ???'s Only Friend",
-        "details": "Suurendab juhitava ???'s Only Friиendi suurust ning tõstab tema tekitatavat kahju."
+        "details": "Suurendab juhitava ???'s Only Friendi suurust ning tõstab tema tekitatavat kahju."
     },
     {
         "items": ["BFFS!", "Ball of Bandages"],
@@ -932,7 +932,7 @@
     {
         "items": ["BFFS!", "Isaac's Heart"],
         "name": "BFFS! + Isaac's Heart",
-        "details": "Suurendab Isaac's Hearиi suurust ning tõstab tema rünnaku-/plahvatusefekti kahju."
+        "details": "Suurendab Isaac's Hearti suurust ning tõstab tema rünnaku-/plahvatusefekti kahju."
     },
     {
         "items": ["BFFS!", "Robo Baby 2.0"],
@@ -1207,7 +1207,7 @@
     {
         "items": ["Hive Mind", "???'s Only Friend"],
         "name": "Hive Mind + ???'s Only Friend",
-        "details": "Hive Mind kahekordistab ???'s Only Friиendi rünnakukahju ja suurendab teda."
+        "details": "Hive Mind kahekordistab ???'s Only Friendi rünnakukahju ja suurendab teda."
     },
     {
         "items": ["Hive Mind", "Distant Admiration"],
