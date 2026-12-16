@@ -620,11 +620,6 @@
         "details": "Pyromaniaci plahvatuskindlus kaitseb iseenese plahvatuste eest ning aitab turvalisemalt kasutada Fire Mindi tule- ja plahvatusefekte."
     },
     {
-        "items": ["Pyromaniac", "Sharp Plug"],
-        "name": "Pyromaniac + Sharp Plug",
-        "details": "Kui plahvatused ravivad punaseid südameid (Red Hearts), saab Sharp Plugi aktiveerimiseks vajalikku elu lihtsamini taastada."
-    },
-    {
         "items": ["Pyromaniac", "Dr Fetus"],
         "name": "Pyromaniac + Dr Fetus",
         "details": "Annad plahvatuste vastu kaitse/ravimise, nii et Dr Fetuse pommid ei tee enam Isaacile endale kahju ja võivad isegi punaseid südameid taastada."
