@@ -1,102 +1,1122 @@
 [
     {
-        "items": ["Brimstone", "Tammy's Head"],
-        "name": "Brimstone + Tammy's Head",
-        "details": "Tammy's Head'i kasutamine tekitab Brimstone'i kiirtega seotud tugeva rünnaku."
+        "items": ["Brimstone", "Mom's Knife"],
+        "name": "Brimstone + Mom's Knife",
+        "details": "Ühendab noarünnaku Brimstone'i laseripursetega, tulistades noa viskamisel või tagasitulekul terve noa- ja laserisaju."
+    },
+    {
+        "items": ["Brimstone", "Epic Fetus"],
+        "name": "Brimstone + Epic Fetus",
+        "details": "Sihitav raketirünnak tekitab tabamuskohas lisaks plahvatusele ka Brimstone'i lasereffekti."
+    },
+    {
+        "items": ["Brimstone", "Godhead"],
+        "name": "Brimstone + Godhead",
+        "details": "Lisab Brimstone'i kiirtele Godheadi kahju (Damage) skaleerumise ning valgus- ja aurasära."
+    },
+    {
+        "items": ["Brimstone", "Sacred Heart"],
+        "name": "Brimstone + Sacred Heart",
+        "details": "Annab Brimstone'i rünnakutele Sacred Hearti suure kahjukordistaja ja sihtiva (homing) omaduse."
+    },
+    {
+        "items": ["Brimstone", "20/20"],
+        "name": "Brimstone + 20/20",
+        "details": "Tulistab korraga kaks Brimstone'i kiirt, kahekordistades laserirünnaku."
+    },
+    {
+        "items": ["Brimstone", "Ipecac"],
+        "name": "Brimstone + Ipecac",
+        "details": "Lisab Brimstone'i kiirtele Ipecaci mürgise ja plahvatusohtliku lisakahju."
+    },
+    {
+        "items": ["Brimstone", "Proptosis"],
+        "name": "Brimstone + Proptosis",
+        "details": "Suurendab kiire paksust ja kahju lähedalt tulistades, kuid vähendab kahju kauguse kasvades."
+    },
+    {
+        "items": ["Brimstone", "Chocolate Milk"],
+        "name": "Brimstone + Chocolate Milk",
+        "details": "Võimaldab Brimstone'i kiirt kauem laadida, et saavutada veelgi suurem rünnakukahju."
+    },
+    {
+        "items": ["Brimstone", "Cricket's Body"],
+        "name": "Brimstone + Cricket's Body",
+        "details": "Lisab Brimstone'i rünnakutele Cricket's Body kahjuboonuse ja laiali jagunevad lisaefektid."
+    },
+    {
+        "items": ["Brimstone", "Ludovico Technique"],
+        "name": "Brimstone + Ludovico Technique",
+        "details": "Muudab tavalise Brimstone'i kiire juhitavaks plasmarõngaks, mida saab ruumis vabalt liigutada ja vaenlaste peal hoida."
+    },
+    {
+        "items": ["Brimstone", "Monstro's Lung"],
+        "name": "Brimstone + Monstro's Lung",
+        "details": "Tulistab laias kaares välja terve kimbu hajutatud Brimstone'i kiiri."
+    },
+    {
+        "items": ["Brimstone", "Mutant Spider"],
+        "name": "Brimstone + Mutant Spider",
+        "details": "Tulistab korraga neli Brimstone'i kiirt; laadimine võtab kauem aega, kuid kogukahju on tohutu."
+    },
+    {
+        "items": ["Brimstone", "Inner Eye"],
+        "name": "Brimstone + Inner Eye",
+        "details": "Tulistab korraga kolm lehvikukujuliselt hajutatud Brimstone'i kiirt."
+    },
+    {
+        "items": ["Brimstone", "Lost Contact"],
+        "name": "Brimstone + Lost Contact",
+        "details": "Võimaldab Brimstone'i laserkiirtel blokeerida ja hävitada vaenlaste tulistatud mürske."
+    },
+    {
+        "items": ["Brimstone", "Mulligan"],
+        "name": "Brimstone + Mulligan",
+        "details": "Tekitab Brimstone'i kiirega vaenlasi tabades abistavaid siniseid kärbseid."
+    },
+    {
+        "items": ["Brimstone", "Rubber Cement"],
+        "name": "Brimstone + Rubber Cement",
+        "details": "Lisab Brimstone'i kiirtele või nendest tekkivatele laskudele seintelt põrkumise."
+    },
+    {
+        "items": ["Brimstone", "Sad Bombs"],
+        "name": "Brimstone + Sad Bombs",
+        "details": "Pommiplahvatused vallandavad igasse suunda pisarate ja laserite valangu."
+    },
+    {
+        "items": ["Brimstone", "Lump of Coal"],
+        "name": "Brimstone + Lump of Coal",
+        "details": "Suurendab kahju seda rohkem, mida kaugemale Brimstone'i kiir ulatub."
     },
     {
         "items": ["Brimstone", "Spoon Bender"],
         "name": "Brimstone + Spoon Bender",
-        "details": "Brimstone'i kiired saavad sihtiva omaduse."
+        "details": "Annab Brimstone'i kiirtele sihtiva (homing) omaduse, mis painutab laseri lähedal asuvate vaenlaste suunas."
     },
     {
         "items": ["Brimstone", "Technology"],
         "name": "Brimstone + Technology",
-        "details": "Need laser-esemed muudavad koos pisarate/laserite ründemehaanikat."
+        "details": "Ühendab Technology laserrünnaku Brimstone'i kiirega, muutes laseri tugevamaks ja efektiivsemaks."
+    },
+    {
+        "items": ["Brimstone", "The Parasite"],
+        "name": "Brimstone + The Parasite",
+        "details": "Jagab lasu või laseri mõju vaenlase või takistuse tabamisel kaheks külgedele suunduvaks haruks."
+    },
+    {
+        "items": ["Brimstone", "Anti-Gravity"],
+        "name": "Brimstone + Anti-Gravity",
+        "details": "Hoiab laetud Brimstone'i rünnakut hetkeks paigal ja vallandab kiire nupu vabastamisel."
+    },
+    {
+        "items": ["Brimstone", "Mysterious Liquid"],
+        "name": "Brimstone + Mysterious Liquid",
+        "details": "Jätab kohtadesse, kus Brimstone vaenlasi tabab, maha kahju tegevaid rohelisi happe-loike."
+    },
+    {
+        "items": ["Brimstone", "My Reflection"],
+        "name": "Brimstone + My Reflection",
+        "details": "Muudab Brimstone'i kiire trajektoori ja ulatust vastavalt Isaaci liikumisele."
+    },
+    {
+        "items": ["Brimstone", "Loki's Horns"],
+        "name": "Brimstone + Loki's Horns",
+        "details": "Annab võimaluse tulistada Brimstone'i kiiri korraga kõigis neljas põhisuunas (ristikujuliselt)."
+    },
+    {
+        "items": ["Brimstone", "Soy Milk"],
+        "name": "Brimstone + Soy Milk",
+        "details": "Võimaldab tulistada Brimstone'i kiiri ülimalt kiiresti järjest, kuid ühe lasu kahju on tunduvalt väiksem."
+    },
+    {
+        "items": ["Brimstone", "Tiny Planet"],
+        "name": "Brimstone + Tiny Planet",
+        "details": "Painutab Brimstone'i laserkiire Isaaci ümber tiirlevaks kaitsvaks ja kahju tegevaks ringiks."
+    },
+    {
+        "items": ["Brimstone", "Tammy's Head"],
+        "name": "Brimstone + Tammy's Head",
+        "details": "Tammy's Headi aktiveerimine tulistab Isaaci ümber korraga 8 suunas Brimstone'i laserkiired."
+    },
+    {
+        "items": ["Brimstone", "Doctor's Remote"],
+        "name": "Brimstone + Doctor's Remote",
+        "details": "Doctor's Remote on aktiivne raketirünnaku ese ega muuda otseselt Brimstone'i enda laserkiirt."
+    },
+    {
+        "items": ["Brimstone", "Telepathy for Dummies"],
+        "name": "Brimstone + Telepathy for Dummies",
+        "details": "Annab eseme aktiveerimisel Brimstone'i kiirtele praeguses ruumis sihtiva (homing) omaduse."
+    },
+    {
+        "items": ["Mom's Knife", "Epic Fetus"],
+        "name": "Mom's Knife + Epic Fetus",
+        "details": "Sihitav raketirünnak kombineerub noa rünnakumehaanikaga, lisades löökidele täiendavat läbistavat ja teravat kahju."
+    },
+    {
+        "items": ["Mom's Knife", "Godhead"],
+        "name": "Mom's Knife + Godhead",
+        "details": "Lisab noale Godheadi kahju (Damage) skaleerumise ning noa ümber tekkiva kahjustava aura."
+    },
+    {
+        "items": ["Mom's Knife", "Sacred Heart"],
+        "name": "Mom's Knife + Sacred Heart",
+        "details": "Annab noale Sacred Hearti suure kahjukordistaja ja aitab noal viskamisel vaenlasi paremini tabada."
+    },
+    {
+        "items": ["Mom's Knife", "20/20"],
+        "name": "Mom's Knife + 20/20",
+        "details": "Viskab korraga välja kaks nuga, kahekordistades rünnaku ulatuse ja kahju."
+    },
+    {
+        "items": ["Mom's Knife", "Ipecac"],
+        "name": "Mom's Knife + Ipecac",
+        "details": "Lisab noarünnakule Ipecaci mürgise ja plahvatusohtliku lisakahju."
+    },
+    {
+        "items": ["Mom's Knife", "Ludovico Technique"],
+        "name": "Mom's Knife + Ludovico Technique",
+        "details": "Muudab nuga nii, et saad seda ruumis otse juhtida ja vaenlaste kohal hoida pideva kahju tekitamiseks."
+    },
+    {
+        "items": ["Mom's Knife", "Monstro's Lung"],
+        "name": "Mom's Knife + Monstro's Lung",
+        "details": "Laadimisel tulistab välja terve lehvikukujulise kimbu nugasid korraga."
+    },
+    {
+        "items": ["Mom's Knife", "Mutant Spider"],
+        "name": "Mom's Knife + Mutant Spider",
+        "details": "Viskab korraga neli nuga; laadimine on aeglasem, kuid tabamistihedus ja kahju on väga suured."
+    },
+    {
+        "items": ["Mom's Knife", "Inner Eye"],
+        "name": "Mom's Knife + Inner Eye",
+        "details": "Viskab korraga kolm nuga lehvikukujulises jaotuses."
     },
     {
         "items": ["Mom's Knife", "Spoon Bender"],
         "name": "Mom's Knife + Spoon Bender",
-        "details": "Nuga saab sihtiva omaduse."
+        "details": "Annab visatavale noale sihtiva (homing) omaduse, mis suunab noa lähedal asuvate vaenlaste poole."
     },
     {
-        "items": ["Technology", "Spoon Bender"],
-        "name": "Technology + Spoon Bender",
-        "details": "Laser saab sihtiva omaduse."
+        "items": ["Mom's Knife", "Gnawed Leaf"],
+        "name": "Mom's Knife + Gnawed Leaf",
+        "details": "Paigal seistes muutub Isaac haavamatuks kujuks, samal ajal kui nuga või selle ümber tiirlevad/lähikontakti jäävad rünnakud vaenlasi kahjustavad."
     },
     {
-        "items": ["Polyphemus", "Spoon Bender"],
-        "name": "Polyphemus + Spoon Bender",
-        "details": "Suurte pisarate puhul lisandub sihtimise eelis."
+        "items": ["Mom's Knife", "Technology"],
+        "name": "Mom's Knife + Technology",
+        "details": "Ühendab noarünnaku Technology laseriga, lisades rünnakule otsese laserkiire."
     },
     {
-        "items": ["Cricket's Body", "Rubber Cement"],
-        "name": "Cricket's Body + Rubber Cement",
-        "details": "Põrkuvad pisarad ja jagunemine võivad koos tekitada rohkem tabamusi."
-    }
+        "items": ["Mom's Knife", "The Parasite"],
+        "name": "Mom's Knife + The Parasite",
+        "details": "Lisab tabamustele jagunevaid lisaefekte ja laiendab rünnaku mõju läheduses olevatele vaenlastele."
+    },
+    {
+        "items": ["Mom's Knife", "Mysterious Liquid"],
+        "name": "Mom's Knife + Mysterious Liquid",
+        "details": "Jätab noaga vaenlasi tabades maha kahju tegevaid rohelisi loike."
+    },
+    {
+        "items": ["Mom's Knife", "Loki's Horns"],
+        "name": "Mom's Knife + Loki's Horns",
+        "details": "Annab võimaluse visata nugasid korraga kõigis neljas põhisuunas."
+    },
+    {
+        "items": ["Mom's Knife", "Tiny Planet"],
+        "name": "Mom's Knife + Tiny Planet",
+        "details": "Paneb noa tiirlema Isaaci ümber, luues pideva kaitse- ja ründeringi."
+    },
+    {
+        "items": ["Mom's Knife", "Strange Attractor"],
+        "name": "Mom's Knife + Strange Attractor",
+        "details": "Tõmbab lähedal asuvaid vaenlasi ja mürske magnetiliselt noa ning Isaaci suunas."
+    },
+    {
+        "items": ["Mom's Knife", "Tammy's Head"],
+        "name": "Mom's Knife + Tammy's Head",
+        "details": "Tammy's Headi aktiveerimine paiskab Isaaci ümber 8 suunas pisaraid ja rünnakuid, täiendades noabuild'i."
+    },
+    {
+        "items": ["Mom's Knife", "Unicorn Stump"],
+        "name": "Mom's Knife + Unicorn Stump",
+        "details": "Annab aktiivse kasutamise ajal ajutise haavamatuse, võimaldades noaga turvaliselt lähikontaktis vaenlasi rünnata."
+    },
+    {
+        "items": ["Mom's Knife", "Doctor's Remote"],
+        "name": "Mom's Knife + Doctor's Remote",
+        "details": "Doctor's Remote on aktiivne raketirünnaku ese ega muuda otseselt Mom's Knife'i enda noarünnakut."
+    },
+    {
+        "items": ["Mom's Knife", "My Little Unicorn"],
+        "name": "Mom's Knife + My Little Unicorn",
+        "details": "Annab eseme aktiveerimisel ajutise haavamatuse ja suurema liikumiskiiruse, võimaldades noaga turvaliselt vaenlastele lähedale minna ja rünnata."
+    },
+    {
+        "items": ["Mom's Knife", "The Gamekid"],
+        "name": "Mom's Knife + The Gamekid",
+        "details": "Aktiveerimisel muudab Isaaci ajutiselt haavamatuks ja laseb tal lähedalasuvaid vaenlasi kahjustada, täiendades noabuild'i lähivõitlust."
+    },
+    {
+        "items": ["Brimstone", "3 Dollar Bill"],
+        "name": "Brimstone + 3 Dollar Bill",
+        "details": "Annab Brimstone'i laserkiirele iga paari sekundi tagant vahelduva juhusliku pisaraefekti (näiteks sihtimine, mürk, hirm või magnetilisus)."
+    },
+    {
+        "items": ["Mom's Knife", "3 Dollar Bill"],
+        "name": "Mom's Knife + 3 Dollar Bill",
+        "details": "Lisab noarünnakule pidevalt muutuva juhusliku pisaraefekti, andes noale vaheldumisi näiteks sihtiva, mürgitava või vaenlasi aeglustava mõju."
+    },
+    {
+        "items": ["Epic Fetus", "Sacred Heart"],
+        "name": "Epic Fetus + Sacred Heart",
+        "details": "Annab Epic Fetuse raketirünnakule Sacred Hearti suure kahjukordistaja ja aitab sihikul vaenlastele lähemale tõmbuda."
+    },
+    {
+        "items": ["Epic Fetus", "Godhead"],
+        "name": "Epic Fetus + Godhead",
+        "details": "Lisab raketi plahvatusele Godheadi kahju (Damage) skaleerumise ja kahjustava valgus-aura efekti."
+    },
+    {
+        "items": ["Epic Fetus", "20/20"],
+        "name": "Epic Fetus + 20/20",
+        "details": "Kukutab sihtmärgile korraga kaks raketti, kahekordistades plahvatuskahju."
+    },
+    {
+        "items": ["Epic Fetus", "Pyromaniac"],
+        "name": "Epic Fetus + Pyromaniac",
+        "details": "Epic Fetuse enda raketiplahvatused ei tee Isaacile enam kahju, vaid hoopis ravivad punaseid südameid (Red Hearts)."
+    },
+    {
+        "items": ["Epic Fetus", "Monstro's Lung"],
+        "name": "Epic Fetus + Monstro's Lung",
+        "details": "Kukutab sihtmärgi ümbrusse korraga terve valangu hajutatud rakette."
+    },
+    {
+        "items": ["Epic Fetus", "Mutant Spider"],
+        "name": "Epic Fetus + Mutant Spider",
+        "details": "Kukutab sihtmärgile korraga neli raketti ühe rünnakuga, tekitades tohutu plahvatuskahju."
+    },
+    {
+        "items": ["Epic Fetus", "Inner Eye"],
+        "name": "Epic Fetus + Inner Eye",
+        "details": "Kukutab sihtmärgile korraga kolm raketti."
+    },
+    {
+        "items": ["Epic Fetus", "Spoon Bender"],
+        "name": "Epic Fetus + Spoon Bender",
+        "details": "Muudab raketisihiku ja langevad raketid sihtivaks (homing), tõmmates neid lähedal asuvate vaenlaste poole."
+    },
+    {
+        "items": ["Epic Fetus", "Fire Mind"],
+        "name": "Epic Fetus + Fire Mind",
+        "details": "Annab raketiplahvatustele võimaluse süüdata vaenlasi põlema ja tekitada täiendavat tulekahju."
+    },
+    {
+        "items": ["Epic Fetus", "Technology"],
+        "name": "Epic Fetus + Technology",
+        "details": "Ühendab raketirünnaku Technology laseritega, lisades plahvatustele laserkiired."
+    },
+    {
+        "items": ["Epic Fetus", "Bob's Curse"],
+        "name": "Epic Fetus + Bob's Curse",
+        "details": "Lisab raketiplahvatustele mürgiefekti, mis mürgitab plahvatusalasse jäävad vaenlased."
+    },
+    {
+        "items": ["Epic Fetus", "Mysterious Liquid"],
+        "name": "Epic Fetus + Mysterious Liquid",
+        "details": "Jätab raketi plahvatuskohale maha kahju tegeva rohelise happe-loigu."
+    },
+    {
+        "items": ["Epic Fetus", "Loki's Horns"],
+        "name": "Epic Fetus + Loki's Horns",
+        "details": "Annab võimaluse kukutada rakette lisaks peamisele sihtmärgile ka neljas põhisuunas."
+    },
+    {
+        "items": ["Epic Fetus", "Telepathy for Dummies"],
+        "name": "Epic Fetus + Telepathy for Dummies",
+        "details": "Annab eseme aktiveerimisel raketisihikule ja rakettidele praeguses ruumis sihtiva (homing) omaduse."
+    },
+    {
+        "items": ["Godhead", "Cricket's Body"],
+        "name": "Godhead + Cricket's Body",
+        "details": "Ühendab Godheadi kahju (Damage) ja auraefekti Cricket's Body kahjuboonuse ning jagunevate pisaratega, tekitades väga kõrge kahjupotentsiaali."
+    },
+    {
+        "items": ["Godhead", "Death's Touch"],
+        "name": "Godhead + Death's Touch",
+        "details": "Annab läbistavatele vikatipisaratele Godheadi kahjustava aura ja võimendab tabamiskahju."
+    },
+    {
+        "items": ["Godhead", "Ludovico Technique"],
+        "name": "Godhead + Ludovico Technique",
+        "details": "Muudab juhitava pisara koos Godheadi auraga liikuvaks kahjutsooniks, millega saab vaenlasi ruumis jälitada ja kahjustada."
+    },
+    {
+        "items": ["Godhead", "Monstro's Lung"],
+        "name": "Godhead + Monstro's Lung",
+        "details": "Tulistab korraga suure valangu pisaraid, mis kannavad Godheadi kahju ja auraefekte laial alal."
+    },
+    {
+        "items": ["Godhead", "Tech.5"],
+        "name": "Godhead + Tech.5",
+        "details": "Lisab juhuslikult vallanduvale laserkiirele Godheadi kahju (Damage) skaleerumise ja võimendab üldist rünnakukahju."
+    },
+    {
+        "items": ["Godhead", "Sagittarius"],
+        "name": "Godhead + Sagittarius",
+        "details": "Ühendab noole/läbistava pisara efekti ja liikumiskiiruse eelise Godheadi aura- ja kahjuefektidega."
+    },
+    {
+        "items": ["Godhead", "Cupid's Arrow"],
+        "name": "Godhead + Cupid's Arrow",
+        "details": "Annab pisaratele läbistava omaduse, nii et need lendavad läbi vaenlaste ja jätavad Godheadi aura mõjuma."
+    },
+    {
+        "items": ["Godhead", "Dead Onion"],
+        "name": "Godhead + Dead Onion",
+        "details": "Lisab läbistavatele ja suurematele pisaratele Godheadi kahjustava aura ning suurendab tabamisulatust."
+    },
+    {
+        "items": ["Godhead", "The Parasite"],
+        "name": "Godhead + The Parasite",
+        "details": "Kui pisar või selle jagunenud haru tabab sihtmärki, jaguneb rünnak kaheks ning kannab Godheadi mõju edasi uutele pisaratele."
+    },
+    {
+        "items": ["Godhead", "Technology 2"],
+        "name": "Godhead + Technology 2",
+        "details": "Ühendab pideva laserkiire ja pisararünnaku Godheadi kahjuboonuse ning auraga."
+    },
+    {
+        "items": ["Godhead", "Loki's Horns"],
+        "name": "Godhead + Loki's Horns",
+        "details": "Annab võimaluse tulistada korraga neljas põhisuunas pisaraid, mis kannavad Godheadi kahju- ja auraefekte."
+    },
+    {
+        "items": ["Godhead", "Doctor's Remote"],
+        "name": "Godhead + Doctor's Remote",
+        "details": "Doctor's Remote on aktiivne raketirünnaku ese ega muuda otseselt Godheadi pisarate või aura mehaanikat."
+    },
+    {
+        "items": ["Technology", "Godhead"],
+        "name": "Technology + Godhead",
+        "details": "Lisab Technology laserkiirele Godheadi kahju (Damage) skaleerumise ja kahjustava valgus-aura efekti, muutes laserirünnaku oluliselt võimsamaks."
+    },
+    {
+        "items": ["Godhead", "Aquarius"],
+        "name": "Godhead + Aquarius",
+        "details": "Ühendab Aquariusest maha jääva kahjustava veeloigu (creep) Godheadi kahju (Damage) ja auraefektidega, lisades alale lisakahju."
+    },
+    {
+        "items": ["Sacred Heart", "Death's Touch"],
+        "name": "Sacred Heart + Death's Touch",
+        "details": "Annab läbistavatele vikatipisaratele Sacred Hearti suure kahjukordistaja ja sihtiva (homing) omaduse, muutes rünnaku eriti tugevaks."
+    },
+    {
+        "items": ["Sacred Heart", "Ludovico Technique"],
+        "name": "Sacred Heart + Ludovico Technique",
+        "details": "Lisab juhitavale pisarale Sacred Hearti suure kahjuboonuse ja sihtiva tõmbe lähedal asuvate vaenlaste poole."
+    },
+    {
+        "items": ["Sacred Heart", "Monstro's Lung"],
+        "name": "Sacred Heart + Monstro's Lung",
+        "details": "Tulistab korraga laia valangu sihtivaid ja suure kahjukordistajaga pisaraid, mis katavad suure ala."
+    },
+    {
+        "items": ["Sacred Heart", "Tech.5"],
+        "name": "Sacred Heart + Tech.5",
+        "details": "Võimendab juhuslikult vallanduva laserkiire kahju Sacred Hearti kahjukordistaja ja üldise kahjuboonusega."
+    },
+    {
+        "items": ["Sacred Heart", "Sagittarius"],
+        "name": "Sacred Heart + Sagittarius",
+        "details": "Ühendab läbistavate noolepisarate ja liikumiskiiruse eelise Sacred Hearti kahjuboonuse ning sihtimisega."
+    },
+    {
+        "items": ["Sacred Heart", "Cupid's Arrow"],
+        "name": "Sacred Heart + Cupid's Arrow",
+        "details": "Annab pisaratele läbistava omaduse koos Sacred Hearti kahjukordistaja ja sihtiva (homing) trajektooriga."
+    },
+    {
+        "items": ["Sacred Heart", "Dead Onion"],
+        "name": "Sacred Heart + Dead Onion",
+        "details": "Ühendab suured ja läbistavad pisarad Sacred Hearti kahjukordistaja ning sihtiva omadusega."
+    },
+    {
+        "items": ["Sacred Heart", "Technology 2"],
+        "name": "Sacred Heart + Technology 2",
+        "details": "Lisab pidevale laserkiirele ja pisaratele Sacred Hearti suure kahjukordistaja ning sihtiva efekti."
+    },
+    {
+        "items": ["Sacred Heart", "Technology"],
+        "name": "Sacred Heart + Technology",
+        "details": "Lisab Technology laserkiirele Sacred Hearti suure kahjukordistaja ja sihtiva (homing) omaduse."
+    },
+    {
+        "items": ["Sacred Heart", "Aquarius"],
+        "name": "Sacred Heart + Aquarius",
+        "details": "Tõstab pisarate ja Aquariuse kahjustava veeloigu (creep) kahju Sacred Hearti kahjuboonusega ning lisab pisaratele sihtimise."
+    },
+    {
+        "items": ["Sacred Heart", "Doctor's Remote"],
+        "name": "Sacred Heart + Doctor's Remote",
+        "details": "Doctor's Remote on aktiivne raketirünnaku ese ega muuda otseselt Sacred Hearti pisara- või kahjuefekte."
+    },
+    {
+        "items": ["20/20", "Inner Eye"],
+        "name": "20/20 + Inner Eye",
+        "details": "Lisab 20/20 topeltlasule Inner Eye lisapisara, suurendades korraga tulistatavate pisarate hulka ning kogukahju."
+    },
+    {
+        "items": ["20/20", "Ludovico Technique"],
+        "name": "20/20 + Ludovico Technique",
+        "details": "Loob ruumis kaks juhitavat pisarat korraga, võimaldades rünnata ja kahjustada vaenlasi kahes kohas üheaegselt."
+    },
+    {
+        "items": ["20/20", "Spoon Bender"],
+        "name": "20/20 + Spoon Bender",
+        "details": "Annab mõlemale pisarale sihtiva (homing) omaduse, nii et kahekordne rünnak tabab lähedal asuvaid vaenlasi täpsemalt."
+    },
+    {
+        "items": ["20/20", "Sagittarius"],
+        "name": "20/20 + Sagittarius",
+        "details": "Ühendab kahekordse pisararünnaku läbistavate noolepisarate ja kiirema liikumiskiirusega."
+    },
+    {
+        "items": ["20/20", "Death's Touch"],
+        "name": "20/20 + Death's Touch",
+        "details": "Tulistab korraga kaks suurt ja läbistavat vikatipisarat, kahekordistades rünnaku ulatuse ja kahju."
+    },
+    {
+        "items": ["20/20", "Cupid's Arrow"],
+        "name": "20/20 + Cupid's Arrow",
+        "details": "Annab mõlemale 20/20 pisarale läbistava omaduse, nii et need lendavad läbi vaenlaste ja tabavad mitut sihtmärki."
+    },
+    {
+        "items": ["20/20", "Dead Onion"],
+        "name": "20/20 + Dead Onion",
+        "details": "Tulistab korraga kaks suurt ja läbistavat pisarat, laiendades tabamisala ning kahjupotentsiaali."
+    },
+    {
+        "items": ["20/20", "Technology"],
+        "name": "20/20 + Technology",
+        "details": "Tulistab korraga kaks Technology laserkiirt, kahekordistades laserirünnaku."
+    },
+    {
+        "items": ["20/20", "Dr Fetus"],
+        "name": "20/20 + Dr Fetus",
+        "details": "Tulistab korraga kaks pommi, kahekordistades plahvatuste arvu ja alaulatust."
+    },
+    {
+        "items": ["20/20", "Cursed Eye"],
+        "name": "20/20 + Cursed Eye",
+        "details": "Lisab laetavale rünnakule lisapisaraid, kuid säilitab Cursed Eye laadimis- ja teleportatsiooniriski kahju saamisel."
+    },
+    {
+        "items": ["20/20", "Telepathy for Dummies"],
+        "name": "20/20 + Telepathy for Dummies",
+        "details": "Annab eseme aktiveerimisel mõlemale 20/20 pisarale praeguses ruumis sihtiva (homing) omaduse."
+    },
+    {
+        "items": ["20/20", "Doctor's Remote"],
+        "name": "20/20 + Doctor's Remote",
+        "details": "Doctor's Remote on aktiivne raketirünnaku ese ega muuda otseselt 20/20 kahekordset pisararünnakut."
+    },
+    {
+        "items": ["Ipecac", "Godhead"],
+        "name": "Ipecac + Godhead",
+        "details": "Ühendab Ipecaci mürgised ja plahvatusohtlikud pisarad Godheadi kahju (Damage) skaleerumise ning kahjustava auraga."
+    },
+    {
+        "items": ["Ipecac", "Chocolate Milk"],
+        "name": "Ipecac + Chocolate Milk",
+        "details": "Võimaldab Ipecaci plahvatusohtlikke laskusid laadida, suurendades nii rünnaku kahju kui ka plahvatuste võimsust."
+    },
+    {
+        "items": ["Ipecac", "Cricket's Body"],
+        "name": "Ipecac + Cricket's Body",
+        "details": "Lisab Ipecaci rünnakule Cricket's Body kahjuboonuse ning jagab tabamuse/laskude mõju laiemalt."
+    },
+    {
+        "items": ["Ipecac", "Ludovico Technique"],
+        "name": "Ipecac + Ludovico Technique",
+        "details": "Muudab rünnaku ruumis vabalt juhitavaks objektiks, mis tekitab pidevat mürgist ja plahvatuslikku kahju."
+    },
+    {
+        "items": ["Ipecac", "Monstro's Lung"],
+        "name": "Ipecac + Monstro's Lung",
+        "details": "Tulistab korraga laia valangu mürgiseid ja plahvatavaid laskusid, kattes suure osa ruumist."
+    },
+    {
+        "items": ["Ipecac", "Tech.5"],
+        "name": "Ipecac + Tech.5",
+        "details": "Ühendab Ipecaci plahvatusohtlikud lasud juhuslikult vallanduva Tech.5 laserkiirega."
+    },
+    {
+        "items": ["Ipecac", "Technology"],
+        "name": "Ipecac + Technology",
+        "details": "Lisab laserkiirele Ipecaci plahvatusohtliku ja mürgise lisakahju."
+    },
+    {
+        "items": ["Ipecac", "Technology 2"],
+        "name": "Ipecac + Technology 2",
+        "details": "Ühendab pideva laserkiire ja Ipecaci plahvatusohtlikud/mürgised lasud."
+    },
+    {
+        "items": ["Ipecac", "Mutant Spider"],
+        "name": "Ipecac + Mutant Spider",
+        "details": "Tulistab korraga neli Ipecaci lasku aeglasema laskekiiruse, kuid väga suure plahvatuskahjuga."
+    },
+    {
+        "items": ["Ipecac", "Rubber Cement"],
+        "name": "Ipecac + Rubber Cement",
+        "details": "Annab Ipecaci laskudele seintelt ja takistustelt põrkava trajektoori."
+    },
+    {
+        "items": ["Ipecac", "My Reflection"],
+        "name": "Ipecac + My Reflection",
+        "details": "Muudab Ipecaci laskude trajektoori bumerangilaadseks, suurendades samas riski jääda ise plahvatuse alla."
+    },
+    {
+        "items": ["Ipecac", "Spoon Bender"],
+        "name": "Ipecac + Spoon Bender",
+        "details": "Annab Ipecaci laskudele sihtiva (homing) omaduse, suunates plahvatusohtlikud lasud lähedal asuvate vaenlaste poole."
+    },
+    {
+        "items": ["Ipecac", "The Parasite"],
+        "name": "Ipecac + The Parasite",
+        "details": "Jagab lasu tabamisel mõju kaheks külgsuunaliseks haruks, laiendades plahvatuste ja tabamuste ala."
+    },
+    {
+        "items": ["Ipecac", "Mysterious Liquid"],
+        "name": "Ipecac + Mysterious Liquid",
+        "details": "Jätab plahvatuste ja tabamuste alale maha kahju tegevaid rohelisi loike."
+    },
+    {
+        "items": ["Ipecac", "Dr Fetus"],
+        "name": "Ipecac + Dr Fetus",
+        "details": "Annad plahvatuste vastu immuunsuse ning ühendab pommi- ja Ipecaci rünnaku mürgise ja plahvatusliku lisakahjuga."
+    },
+    {
+        "items": ["Ipecac", "Loki's Horns"],
+        "name": "Ipecac + Loki's Horns",
+        "details": "Annab võimaluse tulistada Ipecaci laskusid korraga kõigis neljas põhisuunas."
+    },
+    {
+        "items": ["Ipecac", "Tiny Planet"],
+        "name": "Ipecac + Tiny Planet",
+        "details": "Paneb Ipecaci plahvatusohtlikud lasud tiirlema Isaaci ümber, luues ohtliku ja kahjustava orbiidi."
+    },
+    {
+        "items": ["Ipecac", "Tammy's Head"],
+        "name": "Ipecac + Tammy's Head",
+        "details": "Tammy's Headi aktiveerimine paiskab Isaaci ümber 8 suunas Ipecaci plahvatusohtlikke ja mürgiseid laskusid."
+    },
+    {
+        "items": ["Ipecac", "Doctor's Remote"],
+        "name": "Ipecac + Doctor's Remote",
+        "details": "Doctor's Remote on aktiivne raketirünnaku ese ega muuda otseselt Ipecaci enda laskude mehaanikat."
+    },
+    {
+        "items": ["Pyromaniac", "Fire Mind"],
+        "name": "Pyromaniac + Fire Mind",
+        "details": "Pyromaniaci plahvatuskindlus kaitseb iseenese plahvatuste eest ning aitab turvalisemalt kasutada Fire Mindi tule- ja plahvatusefekte."
+    },
+    {
+        "items": ["Pyromaniac", "Sharp Plug"],
+        "name": "Pyromaniac + Sharp Plug",
+        "details": "Kui plahvatused ravivad punaseid südameid (Red Hearts), saab Sharp Plugi aktiveerimiseks vajalikku elu lihtsamini taastada."
+    },
+    {
+        "items": ["Pyromaniac", "Dr Fetus"],
+        "name": "Pyromaniac + Dr Fetus",
+        "details": "Annad plahvatuste vastu kaitse/ravimise, nii et Dr Fetuse pommid ei tee enam Isaacile endale kahju ja võivad isegi punaseid südameid taastada."
+    },
+    {
+        "items": ["Pyromaniac", "BBF"],
+        "name": "Pyromaniac + BBF",
+        "details": "BBF-i plahvatused ei tee Isaacile enam kahju, muutes lähedalt plahvatava kaaslase ohutumaks."
+    },
+    {
+        "items": ["Pyromaniac", "Bob's Brain"],
+        "name": "Pyromaniac + Bob's Brain",
+        "details": "Bob's Braini plahvatused ei kahjusta enam Isaacit ennast, eemaldades eseme ühe suurima ohu."
+    },
+    {
+        "items": ["Pyromaniac", "Doctor's Remote"],
+        "name": "Pyromaniac + Doctor's Remote",
+        "details": "Doctor's Remote'i raketiplahvatused ei tee Isaacile enam kahju, võimaldades rünnata ka väga lähedal asuvaid sihtmärke."
+    },
     {
         "items": ["Pyromaniac", "Kamikaze"],
         "name": "Pyromaniac + Kamikaze",
-        "details": "Kamikaze kasutamine tekitab tasuta plahvatusi, mis tänu Pyromaniacile hoopis tervendavad red hearte kahju tegemise asemel."
+        "details": "Kamikaze plahvatus ei tee Isaacile enam kahju, muutes selle korduvaks ja ohutuks plahvatusrünnakuks (ning võimaldades punaste südamete taastamist)."
     },
     {
-        "items": ["Pyromaniac", "Ipecac"],
-        "name": "Pyromaniac + Ipecac",
-        "details": "Ipecaci plahvatused teevad Isaacile kahju asemel otsest ravi, muutes lähivõitluse täiesti ohutuks."
+        "items": ["Proptosis", "Sacred Heart"],
+        "name": "Proptosis + Sacred Heart",
+        "details": "Ühendab Proptosise suure lähivõitluskahju Sacred Hearti kahjukordistaja ja sihtiva (homing) efektiga, muutes pisarad eriti võimsaks lähedalt."
+    },
+    {
+        "items": ["Proptosis", "Godhead"],
+        "name": "Proptosis + Godhead",
+        "details": "Annab suurtele lähidistantsi pisaratele Godheadi kahju (Damage) skaleerumise ja kahjustava valgus-aura."
+    },
+    {
+        "items": ["Proptosis", "Ludovico Technique"],
+        "name": "Proptosis + Ludovico Technique",
+        "details": "Suurendab juhitava pisara kahju ja suurust, eriti kui hoiad pisarat Isaaci lähedal (kaugemal muutub see väiksemaks ja nõrgemaks)."
+    },
+    {
+        "items": ["Proptosis", "Tech.5"],
+        "name": "Proptosis + Tech.5",
+        "details": "Võimendab juhuslikult vallanduva laserkiire kahju Proptosise kahjuboonusega."
+    },
+    {
+        "items": ["Proptosis", "Technology"],
+        "name": "Proptosis + Technology",
+        "details": "Suurendab Technology laserkiire kahju, eriti lähedal asuvate vaenlaste vastu."
+    },
+    {
+        "items": ["Proptosis", "Technology 2"],
+        "name": "Proptosis + Technology 2",
+        "details": "Ühendab pideva laserkiire ja Proptosise võimendatud lähidistantsi pisarad."
+    },
+    {
+        "items": ["Proptosis", "Sad Bombs"],
+        "name": "Proptosis + Sad Bombs",
+        "details": "Pommi plahvatusel laiali paiskuvad pisarad saavad Proptosise suure algkahju ja suuruse, vähenedes lennates."
+    },
+    {
+        "items": ["Proptosis", "Anti-Gravity"],
+        "name": "Proptosis + Anti-Gravity",
+        "details": "Hoiab suured ja suure kahjuga pisarad paigal kohas, kus need lasti, enne kui need lendama hakkavad ja kahanema kipuvad."
+    },
+    {
+        "items": ["Proptosis", "Spoon Bender"],
+        "name": "Proptosis + Spoon Bender",
+        "details": "Annab Proptosise suure kahjuga pisaratele sihtiva (homing) omaduse, aidates neil tabada vaenlasi enne, kui pisarad kauguse tõttu nõrgenevad."
+    },
+    {
+        "items": ["Pyromaniac", "Mr. Boom"],
+        "name": "Pyromaniac + Mr. Boom",
+        "details": "Mr. Boomi hiigelpommi plahvatused ei tee Isaacile enam kahju, vaid hoopis ravivad punaseid südameid (Red Hearts)."
+    },
+    {
+        "items": ["Pyromaniac", "Bob's Rotten Head"],
+        "name": "Pyromaniac + Bob's Rotten Head",
+        "details": "Bob's Rotten Headi plahvatus ei kahjusta enam Isaacit ennast, vaid ravib plahvatusalas viibides punaseid südameid (Red Hearts)."
+    },
+    {
+        "items": ["The Wafer", "Sharp Plug"],
+        "name": "The Wafer + Sharp Plug",
+        "details": "The Wafer vähendab saadava kahju pooleks südameks alates Womb I tasemest, muutes Sharp Plugi korduva kasutamise elukulu soodsamaks."
+    },
+    {
+        "items": ["The Wafer", "IV Bag"],
+        "name": "The Wafer + IV Bag",
+        "details": "Vähendab alates Womb I tasemest IV Bagi kasutamisest tuleneva kahju pooleks südameks, muutes raha ja esemete farmimise oluliselt efektiivsemaks."
+    },
+    {
+        "items": ["The Wafer", "Blood Rights"],
+        "name": "The Wafer + Blood Rights",
+        "details": "Alates Womb I tasemest vähendab The Wafer Blood Rightsi kasutamisest saadava kahju pooleks südameks, säilitades kogu ruumi tabava kahju."
+    },
+    {
+        "items": ["The Wafer", "Razor Blade"],
+        "name": "The Wafer + Razor Blade",
+        "details": "Alates Womb I tasemest vähendab Razor Blade'i aktiveerimisest saadava kahju pooleks südameks, hoides kahjuboonuse saamise elukulu madalamana."
+    },
+    {
+        "items": ["The Wafer", "Kamikaze"],
+        "name": "The Wafer + Kamikaze",
+        "details": "Alates Womb I tasemest vähendab The Wafer Kamikaze plahvatusest saadava kahju pooleks südameks, muutes rünnaku vähem ohtlikuks."
+    },
+    {
+        "items": ["The Wafer", "The Habit"],
+        "name": "The Wafer + The Habit",
+        "details": "Alates Womb I tasemest vähendab The Wafer saadava kahju pooleks südameks, samal ajal kui The Habit annab kahju saamisel aktiivsele esemele laengut, muutes aktiivsete esemete korduva kasutamise soodsamaks."
+    },
+    {
+        "items": ["BFFS!", "Dark Bum"],
+        "name": "BFFS! + Dark Bum",
+        "details": "Suurendab Dark Bumi suurust ja kiirendab tema liikumist ning punaste südamete korjamist ja auhindade loomist."
+    },
+    {
+        "items": ["BFFS!", "Lil' Brimstone"],
+        "name": "BFFS! + Lil' Brimstone",
+        "details": "Suurendab Lil' Brimstone'i suurust ning võimendab tema verelasukiire kahju ja ulatust."
+    },
+    {
+        "items": ["BFFS!", "Sacrificial Dagger"],
+        "name": "BFFS! + Sacrificial Dagger",
+        "details": "Suurendab tiirleva pistoda suurust ja kiirust ning suurendab kokkupuutel tekitatavat kahju."
+    },
+    {
+        "items": ["BFFS!", "Daddy Longlegs"],
+        "name": "BFFS! + Daddy Longlegs",
+        "details": "Suurendab Daddy Longlegsi suurust ning tõstab tema jalgade ja ämblike rünnakute kahju."
+    },
+    {
+        "items": ["BFFS!", "Rotten Baby"],
+        "name": "BFFS! + Rotten Baby",
+        "details": "Suurendab Rotten Baby suurust ning tõstab tema loodavate kärbeste hulka ja rünnakute mõju."
+    },
+    {
+        "items": ["BFFS!", "Cube of Meat"],
+        "name": "BFFS! + Cube of Meat",
+        "details": "Suurendab Cube of Meati suurust, tiirlemiskiirust ja kokkupuutekahju."
+    },
+    {
+        "items": ["BFFS!", "???'s Only Friend"],
+        "name": "BFFS! + ???'s Only Friend",
+        "details": "Suurendab juhitava ???'s Only Friиendi suurust ning tõstab tema tekitatavat kahju."
+    },
+    {
+        "items": ["BFFS!", "Ball of Bandages"],
+        "name": "BFFS! + Ball of Bandages",
+        "details": "Suurendab Ball of Bandagesi suurust, tiirlemiskiirust ja kahju."
+    },
+    {
+        "items": ["BFFS!", "Big Fan"],
+        "name": "BFFS! + Big Fan",
+        "details": "Suurendab Big Fani suurust ja aitab paremini blokeerida vaenlaste mürske."
+    },
+    {
+        "items": ["BFFS!", "Demon Baby"],
+        "name": "BFFS! + Demon Baby",
+        "details": "Suurendab Demon Baby suurust ning tõstab tema tulistatavate pisarate kahju."
+    },
+    {
+        "items": ["BFFS!", "Dry Baby"],
+        "name": "BFFS! + Dry Baby",
+        "details": "Suurendab Dry Baby suurust ning võimendab tabamisel vallanduva luukere- ja kahjuefekti mõju."
+    },
+    {
+        "items": ["BFFS!", "Gemini"],
+        "name": "BFFS! + Gemini",
+        "details": "Suurendab Gemini kaaslasosa suurust ja tõstab vaenlastele tekitatavat rünnakukahju."
+    },
+    {
+        "items": ["BFFS!", "Guardian Angel"],
+        "name": "BFFS! + Guardian Angel",
+        "details": "Suurendab Guardian Angeli suurust ning tõstab tema tiirlemiskiirust ja kaitse-/kahjumõju."
+    },
+    {
+        "items": ["BFFS!", "Halo of Flies"],
+        "name": "BFFS! + Halo of Flies",
+        "details": "Suurendab tiirlevate kärbeste suurust ja aitab neid tõhusamalt mürskude blokeerimisel."
+    },
+    {
+        "items": ["BFFS!", "Punching Bag"],
+        "name": "BFFS! + Punching Bag",
+        "details": "Suurendab Punching Bagi suurust, muutes selle vaenlaste tähelepanu köitmisel nähtavamaks ja vastupidavamaks."
+    },
+    {
+        "items": ["BFFS!", "Juicy Sack"],
+        "name": "BFFS! + Juicy Sack",
+        "details": "Suurendab Juicy Sacki suurust ning tõstab tema loodavate ämblike ja aeglustava võrgu mõju."
+    },
+    {
+        "items": ["BFFS!", "Lil' Haunt"],
+        "name": "BFFS! + Lil' Haunt",
+        "details": "Suurendab Lil' Haunti ja tema väikeste vaimude suurust ning tõstab nende rünnakukahju."
+    },
+    {
+        "items": ["BFFS!", "Little Gish"],
+        "name": "BFFS! + Little Gish",
+        "details": "Suurendab Little Gishi suurust ning tõstab tema pisarate kahju ja aeglustava mõju."
+    },
+    {
+        "items": ["BFFS!", "Smart Fly"],
+        "name": "BFFS! + Smart Fly",
+        "details": "Suurendab Smart Fly suurust ja tõstab tema rünnakukahju vaenlaste vastu."
+    },
+    {
+        "items": ["BFFS!", "Distant Admiration"],
+        "name": "BFFS! + Distant Admiration",
+        "details": "Suurendab Distant Admirationi kärbse suurust, tiirlemiskiirust ja kokkupuutekahju."
+    },
+    {
+        "items": ["BFFS!", "Forever Alone"],
+        "name": "BFFS! + Forever Alone",
+        "details": "Suurendab Forever Alone'i kärbse suurust, tiirlemiskiirust ja kokkupuutekahju."
+    },
+    {
+        "items": ["BFFS!", "Little Chubby"],
+        "name": "BFFS! + Little Chubby",
+        "details": "Suurendab Little Chubby suurust ja tõstab tema ettepoole paiskumise rünnakukahju."
+    },
+    {
+        "items": ["BFFS!", "BBF"],
+        "name": "BFFS! + BBF",
+        "details": "Suurendab BBF-i suurust ja võimendab tema plahvatuse kahju (ole ettevaatlik iseenese plahvatuse eest)."
+    },
+    {
+        "items": ["BFFS!", "Little Steven"],
+        "name": "BFFS! + Little Steven",
+        "details": "Suurendab Little Steveni suurust ning tõstab tema sihtivate pisarate kahju."
+    },
+    {
+        "items": ["BFFS!", "Mongo Baby"],
+        "name": "BFFS! + Mongo Baby",
+        "details": "Suurendab Mongo Baby suurust ning tõstab teiste kaaslaste rünnakute kopeerimisel tekitatavat kahju."
+    },
+    {
+        "items": ["BFFS!", "Samson's Chains"],
+        "name": "BFFS! + Samson's Chains",
+        "details": "Suurendab Samson's Chainsi keti ja kuuli suurust ning tõstab kivide ja vaenlaste purustamise kahju."
+    },
+    {
+        "items": ["BFFS!", "Sissy Longlegs"],
+        "name": "BFFS! + Sissy Longlegs",
+        "details": "Suurendab Sissy Longlegsi suurust ning tõstab tema loodavate siniste ämblike hulka ja tõhusust."
+    },
+    {
+        "items": ["BFFS!", "Guppy's Hairball"],
+        "name": "BFFS! + Guppy's Hairball",
+        "details": "Suurendab Guppy's Hairballi suurust, hoogu ja tekitatavat kahju vaenlaste pihta lüües."
+    },
+    {
+        "items": ["BFFS!", "Harlequin Baby"],
+        "name": "BFFS! + Harlequin Baby",
+        "details": "Suurendab Harlequin Baby suurust ning tõstab tema kahes suunas tulistatavate pisarate kahju."
+    },
+    {
+        "items": ["BFFS!", "Headless Baby"],
+        "name": "BFFS! + Headless Baby",
+        "details": "Suurendab Headless Baby suurust ning võimendab tema maha jääva kahjustava vereloigu (creep) kahju."
+    },
+    {
+        "items": ["BFFS!", "Leech"],
+        "name": "BFFS! + Leech",
+        "details": "Suurendab Leechi suurust, rünnakukahju ja vaenlaste alistamisel tekkivat tervendavat mõju."
+    },
+    {
+        "items": ["BFFS!", "Little C.H.A.D."],
+        "name": "BFFS! + Little C.H.A.D.",
+        "details": "Suurendab Little C.H.A.D.-i suurust ning tõstab tema loodavate poolikute punaste südamete sagedust."
+    },
+    {
+        "items": ["BFFS!", "Mystery Sack"],
+        "name": "BFFS! + Mystery Sack",
+        "details": "Suurendab Mystery Sacki suurust ja kiirendab esemete/müntide loomist."
+    },
+    {
+        "items": ["BFFS!", "Rainbow Baby"],
+        "name": "BFFS! + Rainbow Baby",
+        "details": "Suurendab Rainbow Baby suurust ning tõstab tema juhuslike pisaraefektide kahju."
+    },
+    {
+        "items": ["BFFS!", "Robo-Baby"],
+        "name": "BFFS! + Robo-Baby",
+        "details": "Suurendab Robo-Baby suurust ning tõstab tema laserite kahju."
+    },
+    {
+        "items": ["BFFS!", "The Peeper"],
+        "name": "BFFS! + The Peeper",
+        "details": "Suurendab The Peeperi silma suurust ning tõstab tema ja tema pisarate tekitatavat kahju."
+    },
+    {
+        "items": ["BFFS!", "Bum Friend"],
+        "name": "BFFS! + Bum Friend",
+        "details": "Suurendab Bum Friendi suurust ning kiirendab müntide korjamist ja auhindade jagamist."
+    },
+    {
+        "items": ["BFFS!", "Dead Bird"],
+        "name": "BFFS! + Dead Bird",
+        "details": "Suurendab Dead Birdi suurust ning tõstab tema rünnakukahju, kui Isaac saab kahju."
+    },
+    {
+        "items": ["BFFS!", "Ghost Baby"],
+        "name": "BFFS! + Ghost Baby",
+        "details": "Suurendab Ghost Baby suurust ning tõstab tema spektraalsete pisarate kahju."
+    },
+    {
+        "items": ["BFFS!", "Best Bud"],
+        "name": "BFFS! + Best Bud",
+        "details": "Suurendab Best Budi suurust ning tõstab tema rünnakukahju."
+    },
+    {
+        "items": ["BFFS!", "Bob's Brain"],
+        "name": "BFFS! + Bob's Brain",
+        "details": "Suurendab Bob's Braini suurust ja võimendab tema mürgise plahvatuse kahju."
+    },
+    {
+        "items": ["BFFS!", "Brother Bobby"],
+        "name": "BFFS! + Brother Bobby",
+        "details": "Suurendab Brother Bobby suurust ning tõstab tema pisarate kahju."
+    },
+    {
+        "items": ["BFFS!", "Isaac's Heart"],
+        "name": "BFFS! + Isaac's Heart",
+        "details": "Suurendab Isaac's Hearиi suurust ning tõstab tema rünnaku-/plahvatusefekti kahju."
+    },
+    {
+        "items": ["BFFS!", "Robo Baby 2.0"],
+        "name": "BFFS! + Robo Baby 2.0",
+        "details": "Suurendab Robo Baby 2.0 suurust ning tõstab tema tulistatavate laserite kahju."
+    },
+    {
+        "items": ["BFFS!", "Sister Maggy"],
+        "name": "BFFS! + Sister Maggy",
+        "details": "Suurendab Sister Maggy suurust ning tõstab tema pisarate kahju."
+    },
+    {
+        "items": ["BFFS!", "Abel"],
+        "name": "BFFS! + Abel",
+        "details": "Suurendab Abeli suurust ning tõstab tema peegelpildis tulistatavate pisarate kahju."
+    },
+    {
+        "items": ["BFFS!", "Cain's Other Eye"],
+        "name": "BFFS! + Cain's Other Eye",
+        "details": "Suurendab Cain's Other Eye suurust ning tõstab tema põrkavate pisarate kahju."
+    },
+    {
+        "items": ["BFFS!", "Holy Water"],
+        "name": "BFFS! + Holy Water",
+        "details": "Suurendab Holy Wateri pisara ja purunemisel tekkiva kahjustava loigu suurust ning kahju."
     },
     {
         "items": ["Gnawed Leaf", "Sacrificial Dagger"],
         "name": "Gnawed Leaf + Sacrificial Dagger",
-        "details": "Paigal seistes muutub Isaac haavamatuks kujuks, samal ajal kui ümber tiirlev pussnuga hävitab kõik lähedale tulevad vaenlased."
+        "details": "Kui Isaac on liikumatult kivistunud, teeb tiirlev Sacrificial Dagger vaenlastele kokkupuutel kahju, ilma et Isaac peaks ise ohtu sattuma."
     },
     {
         "items": ["Gnawed Leaf", "Daddy Longlegs"],
         "name": "Gnawed Leaf + Daddy Longlegs",
-        "details": "Haavamatuna paigal seistes ründab taevast laskuv ämblikujalg automaatselt kõiki ruumis viibivaid vaenlasi."
+        "details": "Gnawed Leafi kaitseasendis olles jätkab Daddy Longlegs vaenlaste ründamist jalgade ja ämblikega, aidates ruumi turvaliselt puhastada."
     },
     {
-        "items": ["Blank Card", "The Sun"],
-        "name": "Blank Card + The Sun kaart",
-        "details": "Võimaldab lõpmatult kopeerida The Sun kaardi mõju, mis ravib täielikult elud, teeb ruumile täiskahju ja paljastab kaardi."
+        "items": ["Gnawed Leaf", "Cube of Meat"],
+        "name": "Gnawed Leaf + Cube of Meat",
+        "details": "Kivistunud olekus kahjustab tiirlev Cube of Meat lähedale liikuvaid vaenlasi, samal ajal kui Isaac on rünnakute eest kaitstud."
     },
     {
-        "items": ["Blood of the Martyr", "Book of Belial"],
-        "name": "Blood of the Martyr + Book of Belial",
-        "details": "Book of Beliali aktiveerimine annab unikaalse ja suurema kahjustuse (Damage) kordistaja, kui Isaacil on olemas Blood of the Martyr."
+        "items": ["Gnawed Leaf", "Ball of Bandages"],
+        "name": "Gnawed Leaf + Ball of Bandages",
+        "details": "Gnawed Leafi kaitseasendis teeb tiirlev Ball of Bandages vaenlastele kokkupuutekahju, võimaldades passiivset ründamist."
     },
     {
-        "items": ["Soy Milk", "Ipecac"],
-        "name": "Soy Milk + Ipecac",
-        "details": "Loob ülikiire plahvatusohtlike pisarate laviini, kuigi ühe pisara kahju väheneb oluliselt."
+        "items": ["Gnawed Leaf", "Big Fan"],
+        "name": "Gnawed Leaf + Big Fan",
+        "details": "Kivistunud olekus kaitseb Big Fan Isaaci ümbrust ning aitab blokeerida vaenlaste mürske."
     },
     {
-        "items": ["Guppy's Head", "Hive Mind"],
-        "name": "Guppy's Head + Hive Mind",
-        "details": "Hive Mind duubeldab kõikide Guppy's Headist tekkivate siniste kärbeste suurust ja tekitatavat kahju."
+        "items": ["Gnawed Leaf", "Dry Baby"],
+        "name": "Gnawed Leaf + Dry Baby",
+        "details": "Dry Baby kaitseliin ja tabamisel vallanduv kahjuefekt toetavad passiivset kaitset, kui Isaac liigub või hoiab positsiooni."
     },
     {
-        "items": ["Monstro's Lung", "Ipecac"],
-        "name": "Monstro's Lung + Ipecac",
-        "details": "Tulistab korraga suure ja laialivalvuva klastri mürgiseid ja plahvatavaid mürske, mis katavad peaaegu terve ruumi."
+        "items": ["Gnawed Leaf", "Gemini"],
+        "name": "Gnawed Leaf + Gemini",
+        "details": "Kui Isaac on Gnawed Leafi mõjul paigal, jätkab Gemini kaaslasosa vaenlaste ründamist ja kahjustamist."
     },
     {
-        "items": ["Dr Fetus", "Sad Bombs"],
-        "name": "Dr Fetus + Sad Bombs",
-        "details": "Isaaci tulistatavad pommid plahvatavad ja lennutavad omakorda igas suunas laiali Isaaci põhirünnaku pisaraid."
+        "items": ["Gnawed Leaf", "Guardian Angel"],
+        "name": "Gnawed Leaf + Guardian Angel",
+        "details": "Tiirlev Guardian Angel pakub lisakaitset ja kahjustab vaenlasi, samal ajal kui Gnawed Leaf kaitseb otsese kahju eest."
     },
     {
-        "items": ["Tiny Planet", "Brimstone"],
-        "name": "Tiny Planet + Brimstone",
-        "details": "Brimstone laserkiir ei lenda otse, vaid moodustab Isaaci ümber tohutu kaitsva ja kahju tegeva ringikujulise orbiidi."
+        "items": ["Gnawed Leaf", "Lil' Haunt"],
+        "name": "Gnawed Leaf + Lil' Haunt",
+        "details": "Gnawed Leafi kaitseasendis jätkavad Lil' Haunt ja tema väikesed vaimud vaenlaste ründamist passiivselt."
     },
     {
-        "items": ["Ludovico Technique", "Brimstone"],
-        "name": "Ludovico Technique + Brimstone",
-        "details": "Muudab tavalise Brimstone kiire juhitavaks plasmarõngaks, mida saab ruumis vabalt ringi liigutada ja vaenlaste peal hoida."
+        "items": ["Gnawed Leaf", "Smart Fly"],
+        "name": "Gnawed Leaf + Smart Fly",
+        "details": "Smart Fly lendab iseseisvalt vaenlaste juurde ja ründab neid ka siis, kui Isaac on Gnawed Leafi mõjul paigal."
     },
     {
-        "items": ["Mutant Spider", "20/20"],
-        "name": "Mutant Spider + 20/20",
-        "details": "Sünergia lisab rünnakule lisapisaraid ilma tulistamiskiirust (Tears) täiendavalt aeglustamata."
+        "items": ["Gnawed Leaf", "Distant Admiration"],
+        "name": "Gnawed Leaf + Distant Admiration",
+        "details": "Tiirlev Distant Admiration kahjustab vaenlasi kokkupuutel, täiendades Gnawed Leafi passiivset kaitseasendit."
+    },
+    {
+        "items": ["Gnawed Leaf", "Forever Alone"],
+        "name": "Gnawed Leaf + Forever Alone",
+        "details": "Tiirlev Forever Alone teeb vaenlastele kokkupuutekahju, aidates kahjustada lähedalasuvaid sihtmärke, kui Isaac on paigal."
+    },
+    {
+        "items": ["Gnawed Leaf", "BBF"],
+        "name": "Gnawed Leaf + BBF",
+        "details": "Gnawed Leafi kaitseasend kaitseb Isaacit BBF-i plahvatuse eest, samal ajal kui kaaslane liigub ja plahvatab vaenlaste läheduses."
+    },
+    {
+        "items": ["Gnawed Leaf", "Samson's Chains"],
+        "name": "Gnawed Leaf + Samson's Chains",
+        "details": "Kivistunud olekus saab Samson's Chainsi kuuli ja keti abil vaenlasi ja takistusi tabada ilma, et Isaac ise kahju saaks."
+    },
+    {
+        "items": ["Gnawed Leaf", "Sissy Longlegs"],
+        "name": "Gnawed Leaf + Sissy Longlegs",
+        "details": "Sissy Longlegs loob iseseisvalt siniseid ämblikke, kes ründavad vaenlasi ka siis, kui Isaac on Gnawed Leafi mõjul liikumatult."
+    },
+    {
+        "items": ["Gnawed Leaf", "Guppy's Hairball"],
+        "name": "Gnawed Leaf + Guppy's Hairball",
+        "details": "Guppy's Hairballi saab liigutada ja vaenlastele paisata kahju tekitamiseks, samal ajal kui Isaac on Gnawed Leafi kaitse all."
+    },
+    {
+        "items": ["Gnawed Leaf", "Headless Baby"],
+        "name": "Gnawed Leaf + Headless Baby",
+        "details": "Headless Baby jätab maha kahjustava vereloigu (creep), mis kahjustab vaenlasi ka siis, kui Isaac on kivistunud."
+    },
+    {
+        "items": ["Gnawed Leaf", "Leech"],
+        "name": "Gnawed Leaf + Leech",
+        "details": "Leech ründab vaenlasi ja võib taastada elu, samal ajal kui Gnawed Leaf hoiab Isaaci otsese kahju eest kaitstuna."
+    },
+    {
+        "items": ["Gnawed Leaf", "The Peeper"],
+        "name": "Gnawed Leaf + The Peeper",
+        "details": "The Peeper ja tema pisarad tekitavad vaenlastele kahju ka siis, kui Isaac püsib Gnawed Leafi mõjul paigal."
+    },
+    {
+        "items": ["Gnawed Leaf", "Dead Bird"],
+        "name": "Gnawed Leaf + Dead Bird",
+        "details": "Kui Dead Bird on aktiveerunud, jätkab ta vaenlaste ründamist ka siis, kui Isaac hoiab Gnawed Leafi kaitseasendit."
+    },
+    {
+        "items": ["Gnawed Leaf", "Best Bud"],
+        "name": "Gnawed Leaf + Best Bud",
+        "details": "Best Bud ründab vaenlasi iseseisvalt, võimaldades passiivset ründamist, kui Isaac on Gnawed Leafi kaitse all."
+    },
+    {
+        "items": ["Gnawed Leaf", "Robo Baby 2.0"],
+        "name": "Gnawed Leaf + Robo Baby 2.0",
+        "details": "Robo Baby 2.0 tulistab lasereid edasi ka siis, kui Isaac on Gnawed Leafi mõjul paigal ja kahju eest kaitstud."
+    },
+    {
+        "items": ["Gnawed Leaf", "Midas Touch"],
+        "name": "Gnawed Leaf + Midas Touch",
+        "details": "Kui Isaac on Gnawed Leafi mõjul liikumatult kivistunud, muudab Midas Touch kokkupuutel lähedale liikuvaid vaenlasi kullaks ja tekitab kahju, võimaldades vaenlasi ohutult kullastada ja kahjustada."
+    },
+    {
+        "items": ["Gnawed Leaf", "E. Coli"],
+        "name": "Gnawed Leaf + E. Coli",
+        "details": "Gnawed Leafi kaitseasendis olles muudab E. Coli kokkupuutel vaenlasi kakaks (poop) ilma, et Isaac peaks ise rünnakukahju riski võtma."
+    },
+    {
+        "items": ["Gnawed Leaf", "Mom's Heels"],
+        "name": "Gnawed Leaf + Mom's Heels",
+        "details": "Mom's Heels suurendab Isaaci rünnakuulatust (Range), mis aitab eemalt ründavaid esemeid või mehaanikaid kombineerida Gnawed Leafi kaitseasendiga."
+    },
+    {
+        "items": ["Gnawed Leaf", "The Virus"],
+        "name": "Gnawed Leaf + The Virus",
+        "details": "Kui Isaac on Gnawed Leafi mõjul kivistunud, teeb The Virus kokkupuutel lähedale sattuvatele vaenlastele mürgikahju ja võib jätta maha musti südameid (Black Hearts), ilma et Isaac ise kahju saaks."
+    },
+    {
+        "items": ["Contract from Below", "Humbleing Bundle"],
+        "name": "Contract from Below + Humbleing Bundle",
+        "details": "Contract from Below suurendab ruumide lõpetamisel saadavate esemete hulka, samal ajal kui Humbleing Bundle kahekordistab esemeid."
+    },
+    {
+        "items": ["Contract from Below", "Guppy's Tail"],
+        "name": "Contract from Below + Guppy's Tail",
+        "details": "Contract from Below suurendab ruumide lõpetamisel tekkivate auhindade hulka, samal ajal kui Guppy's Tail nihutab auhindade jaotust rohkem kirstude suunas."
     }
 ]
