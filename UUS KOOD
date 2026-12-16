@@ -264,7 +264,7 @@ class IsaacHelperApp:
         """Loob programmi vahelehed ja nende sisu."""
         title = ttk.Label(
             self.root,
-            text="THE BINDING OF ISAAC – ITEM HELPER",
+            text="THE BINDING OF ISAAC – SYNERGY FINDER",
             font=("Georgia", 21, "bold"),
             style="Title.TLabel"
         )
