@@ -470,6 +470,11 @@
         "details": "Lisab 20/20 topeltlasule Inner Eye lisapisara, suurendades korraga tulistatavate pisarate hulka ning kogukahju."
     },
     {
+        "items": ["20/20", "Mutant Spider"],
+        "name": "20/20 + Mutant Spider",
+        "details": "20/20 kahekordne pisaraväljund ja Mutant Spideri neljakordne pisaraväljund liituvad nii, et Isaac tulistab korraga 5 pisarat (20/20 +1 pisar ja Mutant Spider +3 lisapisarat, mitte korrutades mõlemat), koos pisaraviivituse ja kahju modifikaatoritega."
+    },
+    {
         "items": ["20/20", "Ludovico Technique"],
         "name": "20/20 + Ludovico Technique",
         "details": "Loob ruumis kaks juhitavat pisarat korraga, võimaldades rünnata ja kahjustada vaenlasi kahes kohas üheaegselt."

@@ -44,6 +44,7 @@ COLORS = {
     "border": "#79543A"
 }
 
+
 def load_user_data():
     """Laeb kasutaja salvestatud lemmikbuild'id failist."""
     if not DATA_FILE.exists():
@@ -65,11 +66,12 @@ def save_user_data(builds):
 
 def get_known_synergies(selected_items):
     """Tagastab teadaolevad sünergiad, mille mõlemad esemed on valitud."""
-    selected = set(selected_items)
+    selected = {item.lower() for item in selected_items}
     matches = []
 
     for synergy in KNOWN_SYNERGIES:
-        if set(synergy["items"]).issubset(selected):
+        synergy_items = {item.lower() for item in synergy["items"]}
+        if synergy_items.issubset(selected):
             matches.append(synergy)
 
     return matches
@@ -77,13 +79,12 @@ def get_known_synergies(selected_items):
 
 class IsaacHelperApp:
     """The Binding of Isaaci esemete sünergia- ja soovitusprogramm."""
-    
+
     def configure_styles(self):
         style = ttk.Style(self.root)
         style.theme_use("clam")
 
         self.root.configure(bg=COLORS["panel"])
-
 
         style.configure(
             ".",
@@ -95,7 +96,7 @@ class IsaacHelperApp:
             darkcolor=COLORS["border"],
             focuscolor=COLORS["border"]
         )
-        
+
         style.configure(
             "Title.TLabel",
             background=COLORS["panel"],
@@ -210,7 +211,7 @@ class IsaacHelperApp:
             bordercolor=[("focus", COLORS["accent"])],
             lightcolor=[("focus", COLORS["accent"])]
         )
-        
+
         style.configure(
             "Treeview",
             background=COLORS["input"],
@@ -227,7 +228,6 @@ class IsaacHelperApp:
             foreground=[("selected", COLORS["accent"])]
         )
 
-
     def __init__(self, root):
         self.root = root
         self.root.title("Isaac Helper – Synergy Finder")
@@ -237,12 +237,13 @@ class IsaacHelperApp:
         self.builds = load_user_data()
         self.selected_items = set()
         self.item_icons = {}
-        
+        self.synergy_icons = []
+
         self.configure_styles()
         self.load_icons()
         self.create_widgets()
         self.refresh_build_list()
-        
+
     def load_icons(self):
         """Laeb items.json failis määratud PNG-ikoonid ja teeb need väiksemaks."""
         for item_name, data in ITEMS.items():
@@ -251,20 +252,19 @@ class IsaacHelperApp:
                 icon_path = ICONS_DIR / icon_file
                 if icon_path.exists():
                     img = tk.PhotoImage(file=str(icon_path))
-                    
+
                     # Arvutab, mitu korda peab pilti vähendama, et see oleks ~32px kõrge
                     factor = max(1, img.height() // 32)
                     if factor > 1:
                         img = img.subsample(factor, factor)
-                        
-                    self.item_icons[item_name] = img
 
+                    self.item_icons[item_name] = img
 
     def create_widgets(self):
         """Loob programmi vahelehed ja nende sisu."""
         title = ttk.Label(
             self.root,
-            text="THE BINDING OF ISAAC – SYNERGY FINDER",
+            text="THE BINDING OF ISAAC – ITEM HELPER",
             font=("Georgia", 21, "bold"),
             style="Title.TLabel"
         )
@@ -306,10 +306,10 @@ class IsaacHelperApp:
             text="Otsi eset:",
             font=("Georgia", 12, "bold")
         ).pack(anchor="w")
-        
+
         self.search_var = tk.StringVar()
         self.search_var.trace_add("write", lambda *_: self.refresh_item_list())
-        
+
         ttk.Entry(
             left,
             textvariable=self.search_var,
@@ -317,7 +317,7 @@ class IsaacHelperApp:
         ).pack(fill="x", pady=5)
 
         self.item_list = ttk.Treeview(left, show="tree", selectmode="browse")
-        
+
         self.item_list.pack(fill="both", expand=True)
         self.item_list.bind("<Double-Button-1>", self.add_selected_item)
 
@@ -331,23 +331,22 @@ class IsaacHelperApp:
             text="Sinu praegune build:",
             font=("Georgia", 12, "bold")
         ).pack(anchor="w")
-        
+
         self.build_list = ttk.Treeview(right, show="tree", selectmode="browse")
-        
+
         self.build_list.pack(
             fill="both",
             expand=True,
             pady=5
         )
 
-        self.build_list.bind("<Double-Button-1>",self.remove_selected_item)
-    
+        self.build_list.bind("<Double-Button-1>", self.remove_selected_item)
 
         ttk.Button(
             right, text="Tühjenda build",
             command=self.clear_build
         ).pack(fill="x", pady=3)
-        
+
         ttk.Button(
             right, text="Otsi sünergiaid ->",
             command=self.go_to_synergies
@@ -370,10 +369,6 @@ class IsaacHelperApp:
             font=("Georgia", 13)
         ).pack(anchor="w", pady=(0, 8))
 
-        '''
-        ttk.Button(self.synergy_tab, text="Otsi sünergiaid", command=self.show_synergies).pack(anchor="w", pady=5)
-        '''
-
         self.synergy_output = tk.Text(
             self.synergy_tab,
             wrap="word",
@@ -393,7 +388,6 @@ class IsaacHelperApp:
             pady=12
         )
         self.synergy_output.pack(fill="both", expand=True, pady=8)
-
 
     def create_saved_tab(self):
         """Loob build'ide salvestamise ja laadimise vaate."""
@@ -418,7 +412,7 @@ class IsaacHelperApp:
             highlightbackground=COLORS["background"],
             highlightcolor=COLORS["background"],
         )
-        
+
         self.saved_list.pack(fill="both", expand=True, pady=5)
 
         buttons = ttk.Frame(self.saved_tab)
@@ -462,7 +456,6 @@ class IsaacHelperApp:
             icon = self.item_icons.get(item, "")
             self.build_list.insert("", tk.END, iid=item, text=f"  {item}", image=icon)
 
-
     def add_selected_item(self, _event=None):
         """Lisab esemete loendist valitud eseme build'i."""
         selection = self.item_list.selection()
@@ -483,7 +476,6 @@ class IsaacHelperApp:
         self.selected_items.discard(item)
         self.refresh_build_list()
 
-
     def clear_build(self):
         """Tühjendab praeguse build'i."""
         self.selected_items.clear()
@@ -497,33 +489,65 @@ class IsaacHelperApp:
         widget.insert(tk.END, content)
         widget.config(state="disabled")
 
+    def _find_item_icon(self, item_name):
+        """Leiab eseme ikooni (esmalt täpse nime järgi, seejärel tõstutundetult)."""
+        if item_name in self.item_icons:
+            return self.item_icons[item_name]
+
+        target = item_name.lower()
+        for known_name, icon in self.item_icons.items():
+            if known_name.lower() == target:
+                return icon
+        return None
+
+    def _insert_synergy_item_icon(self, item_name):
+        """Lisab sünergia eseme ikooni tekstiväljale, kui see on olemas."""
+        icon = self._find_item_icon(item_name)
+        if icon:
+            self.synergy_icons.append(icon)
+            self.synergy_output.image_create(tk.END, image=icon, align="center")
+            self.synergy_output.insert(tk.END, " ")
+
     def show_synergies(self):
-        """Kuvab praeguse build'i teadaolevad sünergiad."""
+        """Kuvab praeguse build'i teadaolevad sünergiad kujul: [pilt] ese1 + [pilt] ese2."""
+        self.synergy_icons.clear()
+        self.synergy_output.config(state="normal")
+        self.synergy_output.delete("1.0", tk.END)
+
         if len(self.selected_items) < 2:
-            result = "Vali kõigepealt vähemalt kaks eset vahelehel „Minu build”."
+            self.synergy_output.insert(
+                tk.END,
+                "Vali kõigepealt vähemalt kaks eset vahelehel „Minu build”."
+            )
         else:
             matches = get_known_synergies(self.selected_items)
             if not matches:
-                result = (
+                self.synergy_output.insert(
+                    tk.END,
                     "Andmebaasis ei leitud nende esemete vahel teadaolevat "
                     "sünergiat.\nSee ei tähenda, et mängus sünergia puudub – "
                     "programmi sünergiaandmestik on praegu piiratud."
                 )
             else:
-                lines = []
                 for synergy in matches:
-                    lines.append("• " + synergy["name"])
-                    lines.append("  " + synergy["details"])
-                    lines.append("")
-                result = "\n".join(lines)
+                    self.synergy_output.insert(tk.END, "• ")
+                    synergy_items = synergy.get("items", [])
 
-        self.update_text(self.synergy_output, result)
-        
+                    for idx, item_name in enumerate(synergy_items):
+                        self._insert_synergy_item_icon(item_name)
+                        if idx < len(synergy_items) - 1:
+                            self.synergy_output.insert(tk.END, f"{item_name} + ")
+                        else:
+                            self.synergy_output.insert(tk.END, f"{item_name}")
+
+                    self.synergy_output.insert(tk.END, "\n  " + synergy["details"] + "\n\n")
+
+        self.synergy_output.config(state="disabled")
+
     def go_to_synergies(self):
         """Vahetab vahelehe Synergy Finderi peale ja kuvab kohe tulemused."""
         self.notebook.select(self.synergy_tab)
         self.show_synergies()
-
 
     def refresh_saved_list(self):
         """Uuendab salvestatud build'ide loendit."""
@@ -602,6 +626,7 @@ def main():
     app = IsaacHelperApp(root)
     app.refresh_saved_list()
     root.mainloop()
+
 
 if __name__ == "__main__":
     main()
