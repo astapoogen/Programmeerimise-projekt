@@ -264,7 +264,7 @@ class IsaacHelperApp:
         """Loob programmi vahelehed ja nende sisu."""
         title = ttk.Label(
             self.root,
-            text="THE BINDING OF ISAAC – ITEM HELPER",
+            text="THE BINDING OF ISAAC – SÜNERGIA LEIDJA",
             font=("Georgia", 21, "bold"),
             style="Title.TLabel"
         )
@@ -286,7 +286,7 @@ class IsaacHelperApp:
         self.saved_tab = ttk.Frame(self.notebook, padding=10)
 
         self.notebook.add(self.build_tab, text="Minu build")
-        self.notebook.add(self.synergy_tab, text="Synergy Finder")
+        self.notebook.add(self.synergy_tab, text="Sünergia leidja")
         self.notebook.add(self.saved_tab, text="Salvestatud build'id")
 
         self.create_build_tab()
